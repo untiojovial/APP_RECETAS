@@ -12,6 +12,7 @@ import android.content.pm.PackageInfo;
 import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.AtomicFile;
 import android.view.View;
 import android.view.ViewGroup;
@@ -54,6 +55,7 @@ public class MainActivity extends ComponentActivity {
     private static final int MAXIMO = 4_000_000;
     private static final int WEBVIEW_MINIMO = 123; // por light-dark() en los estilos
 
+    private static long caida;
     private WebView web;
     private File datos;
     private ValueCallback<Uri[]> eligiendo;
@@ -116,7 +118,17 @@ public class MainActivity extends ComponentActivity {
 
             @Override
             public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
-                recreate(); // Android ha cerrado la página por falta de memoria: se vuelve a abrir
+                // Android ha cerrado la página, casi siempre por falta de memoria: se vuelve a abrir.
+                // Si falla dos veces seguidas no es eso, y reabrirla sin parar solo gastaría batería.
+                long ahora = SystemClock.elapsedRealtime();
+                if (caida != 0 && ahora - caida < 120_000) {
+                    caida = 0;
+                    Toast.makeText(MainActivity.this, R.string.no_abre, Toast.LENGTH_LONG).show();
+                    finish();
+                } else {
+                    caida = ahora;
+                    recreate();
+                }
                 return true;
             }
         });

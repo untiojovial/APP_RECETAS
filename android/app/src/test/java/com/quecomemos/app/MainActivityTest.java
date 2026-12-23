@@ -242,4 +242,16 @@ public class MainActivityTest {
         shadowOf(web).getLastEvaluatedJavascriptCallback().onReceiveValue("false");
         assertTrue("sin nada que cerrar, se sale", app.isFinishing());
     }
+
+    @Test
+    public void siElMotorFallaSiempreAvisaEnVezDeReabrirSinFin() {
+        org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMinutes(10));
+        assertTrue(web.getWebViewClient().onRenderProcessGone(web, null));
+        shadowOf(Looper.getMainLooper()).idle();
+        assertFalse("la primera vez se vuelve a abrir", app.isFinishing());
+        abre();
+        assertTrue(web.getWebViewClient().onRenderProcessGone(web, null));
+        assertTrue("la segunda seguida, se cierra", app.isFinishing());
+        assertTrue(ShadowToast.getTextOfLatestToast().contains("WebView"));
+    }
 }

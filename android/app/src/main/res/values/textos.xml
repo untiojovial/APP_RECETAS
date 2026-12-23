@@ -8,4 +8,5 @@
     <string name="no_leida">No se ha podido leer ese archivo</string>
     <string name="sin_app">No hay ninguna app para abrirlo</string>
     <string name="webview_antiguo">Actualiza «Android System WebView» en Google Play para ver bien la app</string>
+    <string name="no_abre">No se puede abrir. Actualiza «Android System WebView» en Google Play y prueba otra vez.</string>
 </resources>
