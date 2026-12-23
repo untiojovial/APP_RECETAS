@@ -12,8 +12,9 @@ No necesita instalación ni servidor: abre `index.html` en el navegador.
 - **Menú** semanal, mensual o anual, automático o elegido plato a plato. Reparte legumbre, pescado, verdura y carne, evita repetir y tiene en cuenta la época del año.
 - **Compra.** Suma los ingredientes del menú para las personas que seáis, ordenados por pasillo.
 - **Diario.** Lo que has comido cada día, con calorías y nutrientes, y el historial completo.
+- **Mis recetas.** Un formulario para escribir recetas propias, o para personalizar una copia de cualquiera del recetario. Calcula salud, calorías, coste y dietas mientras escribes, admite foto propia, y la receta sale después en el buscador, el menú y la compra.
 
-El menú, el diario y las favoritas se guardan en el propio navegador. En la versión publicada como artefacto de Claude se guardan además en la cuenta de cada persona.
+El menú, el diario y las favoritas se guardan en el propio navegador. En la versión publicada como artefacto de Claude se guardan además en la cuenta de cada persona. Las recetas personalizadas no: se quedan siempre en el navegador donde se escriben, y si se borran los datos del navegador se pierden.
 
 ## De dónde salen los datos
 
@@ -29,7 +30,7 @@ Los textos de las recetas pertenecen a sus autores. Para uso personal no hay pro
 ## Cómo se calculan las notas
 
 - **Sabor**: valoración media de los usuarios de la web original. Con menos de tres votos es una estimación y la ficha lo indica.
-- **Salud**: fórmula parecida a Nutri-Score, con los nutrientes de cada ingrediente (`herramientas/alimentos.txt`).
+- **Salud**: fórmula parecida a Nutri-Score, con los nutrientes de cada ingrediente (`herramientas/alimentos.txt`). `calculo.js` hace la misma cuenta en el navegador para las recetas personalizadas.
 - **Calorías, coste y dietas**: calculados a partir de los ingredientes. Son orientativos: con alergias o celiaquía, comprueba siempre las etiquetas.
 
 ## Rehacer los datos

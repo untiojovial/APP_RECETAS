@@ -3,13 +3,14 @@
 uso: python3 empaquetar.py recetas.json fotos.json carpeta_app [--sin-fotos]
 
 - datos/recetas.js  índice: nombre, ingredientes, notas, nutrición (se carga al abrir)
+- datos/alimentos.js  tabla de nutrientes, para calcular las recetas personalizadas
 - datos/pasos.js    preparación, trucos, enlaces y créditos de fotos (se carga después)
 - fotos/lN.webp     láminas de 6 fotos (3x2) de 480x360
 """
 import sys, os, re, json, zlib
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comun import FOODS, norm
+from comun import FOODS, ALIAS, norm
 
 FN = [f['n'] for f in FOODS]
 # alimentos «cajón de sastre»: en la compra se muestra el nombre que trae la receta
@@ -119,6 +120,8 @@ def main():
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
     ali = [[f['n'], f['pas'], round(f['gu'] or 0), f['eur'] or 0] + ([1] if f['n'] in CAJON else []) for f in FOODS]
     open(f'{app}/datos/recetas.js', 'w').write(f'window.DATOS={{"cocinas":{J(cocinas)},"cursos":{J(cursos)},"grupos":{J(grupos)},"alimentos":{J(ali)},"recetas":[\n' + ',\n'.join(filas) + '\n]};\n')
+    nut = [[f[k] for k in ('n', 'kcal', 'p', 'hc', 'g', 'sat', 'az', 'fib', 'na', 'gu', 'pas', 'den', 'eur')] for f in FOODS]
+    open(f'{app}/datos/alimentos.js', 'w').write('window.ALIMENTOS={"alimentos":[\n' + ',\n'.join(map(J, nut)) + '\n],\n"alias":' + J(ALIAS) + '};\n')
     fotos = [None] * len(orden)
     for k, v in orden.items(): fotos[v] = F['fotos'][k]
     open(f'{app}/datos/pasos.js', 'w').write('window.PASOS={\n' + ',\n'.join(pasos) + '\n};\nwindow.CREDITOS=[\n' + ',\n'.join(J([f['credito'], f['url']]) for f in fotos) + '\n];\n')
