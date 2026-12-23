@@ -34,6 +34,8 @@ cd android
 
 El resultado queda en `android/app/build/outputs/apk/release/app-release.apk`. Funciona desde Android 8.
 
+Menús, diario y recetas propias se guardan en archivos privados de la app y no salen del móvil: si se desinstala, se pierden (las recetas propias se pueden exportar antes). Las pruebas de la parte de Android se pasan con `./gradlew testDebugUnitTest`.
+
 **La firma.** Android solo actualiza una app si la versión nueva lleva la misma firma; si no, hay que desinstalar la anterior y se pierden las recetas propias. Para firmar con tu clave crea `android/firma.properties` (no se sube al repositorio):
 
 ```

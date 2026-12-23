@@ -12,6 +12,7 @@ import android.content.pm.PackageInfo;
 import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.AtomicFile;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
@@ -54,6 +55,7 @@ public class MainActivity extends ComponentActivity {
     private static final int WEBVIEW_MINIMO = 123; // por light-dark() en los estilos
 
     private WebView web;
+    private File datos;
     private ValueCallback<Uri[]> eligiendo;
     private String porGuardar = "";
     private String pendiente = "";
@@ -85,6 +87,7 @@ public class MainActivity extends ComponentActivity {
     @Override
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
+        datos = new File(getFilesDir(), "datos");
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.fondo));
         web.getSettings().setJavaScriptEnabled(true);
@@ -314,6 +317,47 @@ public class MainActivity extends ComponentActivity {
         @JavascriptInterface
         public void copia(String texto) {
             runOnUiThread(() -> getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("", texto)));
+        }
+
+        // Lo que la página guarda (menú, diario, recetas propias) va a archivos de la app, uno por clave
+        @JavascriptInterface
+        public String lee(String clave) {
+            synchronized (datos) {
+                try {
+                    return new String(archivo(clave).readFully(), StandardCharsets.UTF_8);
+                } catch (IOException e) {
+                    return null;
+                }
+            }
+        }
+
+        @JavascriptInterface
+        public boolean escribe(String clave, String valor) {
+            synchronized (datos) {
+                if (!datos.isDirectory() && !datos.mkdirs()) return false;
+                AtomicFile a = archivo(clave);
+                FileOutputStream o = null;
+                try {
+                    o = a.startWrite(); // si algo falla a medias, se conserva lo anterior
+                    o.write(valor.getBytes(StandardCharsets.UTF_8));
+                    a.finishWrite(o);
+                    return true;
+                } catch (IOException e) {
+                    if (o != null) a.failWrite(o);
+                    return false;
+                }
+            }
+        }
+
+        @JavascriptInterface
+        public void borra(String clave) {
+            synchronized (datos) {
+                archivo(clave).delete();
+            }
+        }
+
+        private AtomicFile archivo(String clave) {
+            return new AtomicFile(new File(datos, Uri.encode(clave) + ".json"));
         }
 
         private String limpio(String nombre) {

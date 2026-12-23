@@ -107,7 +107,8 @@ function parecida(q) { // ¿Quisiste decir…? (distancia de edición sobre las 
 
 /* ------------------------------------------------------------------ guardado: en el navegador y, si se puede, en la cuenta de la persona */
 const G = { docs: {}, pend: {}, col: null, listo: false, envio: new Set(), estado: 'local', existe: new Set() };
-const LS = { get(k) { try { return JSON.parse(localStorage.getItem('qc:' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('qc:' + k, JSON.stringify(v)); return true; } catch { return false; } }, del(k) { try { localStorage.removeItem('qc:' + k); } catch {} } };
+const DISCO = MOVIL?.lee ? MOVIL : null; // en Android, archivos de la app: sin límite de espacio y sin perder lo último si se cierra de golpe
+const LS = { get(k) { try { return JSON.parse(DISCO ? DISCO.lee(k) : localStorage.getItem('qc:' + k)); } catch { return null; } }, set(k, v) { try { if (DISCO) return DISCO.escribe(k, JSON.stringify(v)); localStorage.setItem('qc:' + k, JSON.stringify(v)); return true; } catch { return false; } }, del(k) { try { if (DISCO) DISCO.borra(k); else localStorage.removeItem('qc:' + k); } catch {} } };
 const doc = n => G.docs[n] ??= {};
 const lee = (d, c) => G.docs[d]?.[c] ?? null;
 function pon(d, campos) {
