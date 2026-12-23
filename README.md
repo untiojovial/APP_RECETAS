@@ -1,0 +1,42 @@
+# ¿Qué comemos?
+
+App web con **2.500 recetas en español** (2.200 variadas y 300 de air fryer), cada una con foto orientativa, nota de salud y nota de sabor, más planificador de menús, lista de la compra y diario de comidas.
+
+No necesita instalación ni servidor: abre `index.html` en el navegador.
+
+## Qué hace
+
+- **Buscador.** Escribe `fideos` y salen todas las que llevan fideos. Entiende acentos, plurales y sinónimos (patata/papa, gambas/camarones, fideos/noodles/ramen) y exclusiones (`pollo sin gluten`, `pasta sin queso`).
+- **Filtros.** Cocina, tipo de plato, tiempo, nivel, número de ingredientes, dieta y salud. Se puede ordenar por salud, sabor, rapidez, precio o calorías.
+- **Para salir del paso.** Recetas de cinco ingredientes o menos, por minutos disponibles. En el otro extremo, «Para cocinar con calma».
+- **Menú** semanal, mensual o anual, automático o elegido plato a plato. Reparte legumbre, pescado, verdura y carne, evita repetir y tiene en cuenta la época del año.
+- **Compra.** Suma los ingredientes del menú para las personas que seáis, ordenados por pasillo.
+- **Diario.** Lo que has comido cada día, con calorías y nutrientes, y el historial completo.
+
+El menú, el diario y las favoritas se guardan en el propio navegador. En la versión publicada como artefacto de Claude se guardan además en la cuenta de cada persona.
+
+## De dónde salen los datos
+
+| Qué | Origen | Licencia |
+|---|---|---|
+| 2.130 recetas | [RecetasDeLaAbuela](https://huggingface.co/datasets/somosnlp/RecetasDeLaAbuela), publicadas en recetasgratis.net | OpenRAIL; cada ficha enlaza la receta original |
+| 33 recetas | [turecetario.es](https://turecetario.es) | CC BY-SA 4.0 |
+| 337 recetas | Escritas para esta app (`herramientas/airfryer.txt` y `herramientas/asia.txt`) | |
+| Fotos | [WorldCuisines](https://huggingface.co/datasets/worldcuisines/food-kb) (Wikimedia Commons) y [PD12M](https://huggingface.co/datasets/Spawning/PD12M) | CC BY, CC BY-SA, CC0 y dominio público; el crédito está en cada ficha |
+
+Los textos de las recetas pertenecen a sus autores. Para uso personal no hay problema; si quieres publicar la app con fines comerciales, pide permiso o sustituye esas recetas.
+
+## Cómo se calculan las notas
+
+- **Sabor**: valoración media de los usuarios de la web original. Con menos de tres votos es una estimación y la ficha lo indica.
+- **Salud**: fórmula parecida a Nutri-Score, con los nutrientes de cada ingrediente (`herramientas/alimentos.txt`).
+- **Calorías, coste y dietas**: calculados a partir de los ingredientes. Son orientativos: con alergias o celiaquía, comprueba siempre las etiquetas.
+
+## Rehacer los datos
+
+```
+python3 herramientas/construir_recetas.py main.csv recetas.jsonl recetas.json
+python3 herramientas/empaquetar.py recetas.json fotos.json .
+```
+
+`fotos.json` indica qué foto lleva cada receta: `{"fotos":[{"ruta","credito","url"}],"de":[...],"buena":[...]}`.

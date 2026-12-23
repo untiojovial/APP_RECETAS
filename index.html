@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Qué comemos?</title>
+<meta name="claude:search" content="Recetario y planificador de comidas en español con 2.500 recetas con foto, 300 de ellas de air fryer. Se buscan por nombre o ingrediente, se filtran por tiempo, nivel, cocina y dieta, y cada una lleva nota de salud y de sabor. Crea menús de semana, mes o año, saca la lista de la compra y apunta lo que se come cada día. Aspecto de mantel de cuadros rojos y blancos. También: cookbook, meal planner, diario de comidas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c4161c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c4161c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23ffd9d2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header id="barra">
+  <a class="marca" href="#recetas"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#fff"/><circle cx="16" cy="16" r="8" fill="#ffd9d2"/></svg>¿Qué comemos?</a>
+  <nav id="nav" aria-label="Secciones"></nav>
+</header>
+
+<main id="app" tabindex="-1">
+  <section id="v-recetas" class="vista">
+    <div class="mantel">
+      <div class="dentro portada">
+        <div>
+          <h1>¿Qué comemos hoy?</h1>
+          <p id="sub">2.500 recetas con foto, nota de salud y de sabor.</p>
+          <form id="fbusca" role="search">
+            <label class="oculto" for="q">Buscar por plato o ingrediente</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Busca: fideos, pollo y arroz, tofu…">
+            <button type="button" id="qx" hidden aria-label="Borrar búsqueda">Borrar</button>
+          </form>
+          <div id="ideas" class="ideas"></div>
+        </div>
+        <div id="platos" class="platos" aria-label="Sugerencias de hoy"></div>
+      </div>
+    </div>
+    <div class="dentro">
+      <div id="colecciones"></div>
+      <div id="expres"></div>
+      <div id="filtros" class="filtros"></div>
+      <div class="cab-lista"><h2 id="cuantas" aria-live="polite">Cargando recetas…</h2><button id="limpiar" class="enlace" hidden>Quitar filtros</button></div>
+      <div id="lista" class="rejilla"></div>
+      <button id="mas" class="btn claro ancho" hidden>Ver más recetas</button>
+    </div>
+  </section>
+  <section id="v-menu" class="vista" hidden></section>
+  <section id="v-compra" class="vista" hidden></section>
+  <section id="v-diario" class="vista" hidden></section>
+  <section id="v-favoritas" class="vista" hidden></section>
+</main>
+
+<footer class="pie dentro">
+  <p>Calorías, coste, dietas y nota de salud se calculan a partir de los ingredientes: son orientativos y no sustituyen el consejo de un profesional. Si tienes alergias o celiaquía, comprueba siempre las etiquetas. Las fotos son orientativas.</p>
+  <p id="guardado"></p>
+</footer>
+
+<dialog id="ficha" aria-label="Receta"></dialog>
+<dialog id="elegir" aria-label="Elegir receta"></dialog>
+<dialog id="crear" aria-label="Crear menú"></dialog>
+<div id="aviso" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

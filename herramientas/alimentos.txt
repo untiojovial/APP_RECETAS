@@ -1,0 +1,240 @@
+# nombre|alias|kcal|prot|hc|grasa|sat|azucar|fibra|sodio_mg|g_unidad|pasillo|densidad|eur_kg   (valores por 100 g, aproximados)
+Cebolla|cebolla,cebollas,cebolla blanca,cebolla morada,cebolla roja,cebolla cabezona|40|1.1|9.3|0.1|0|4.2|1.7|4|130|V|.6|1.8
+Cebolleta|cebolleta,cebolletas,cebollines,cebollinos,cebolletas tiernas,verdeos,cebollita de verdeo,cebollin,cebollino,cebolla de verdeo,cebolla larga,cebollita de cambray,cebollitas de cambray,cebolla china,cebolla cambray|32|1.8|7.3|0.2|0|2.3|2.6|16|25|V|.4|4
+Chalota|chalota,echalote,chalote,escalonia|72|2.5|16.8|0.1|0|7.9|3.2|12|30|V|.6|5
+Ajo|ajo,ajos,diente de ajo,dientes de ajo|149|6.4|33|0.5|0.1|1|2.1|17|5|V|.6|6
+Ajo en polvo|ajo en polvo,ajo molido,ajo granulado|331|16.6|72.7|0.7|0.2|2.4|9|60|3|E|.6|20
+Puerro|puerro,puerros,ajoporro|61|1.5|14|0.3|0|3.9|1.8|20|150|V|.5|2.8
+Tomate|tomate,tomates,jitomate,jitomates,tomate rojo,jitomate saladette|18|0.9|3.9|0.2|0|2.6|1.2|5|120|V|.75|2.2
+Tomate cherry|tomate cherry,tomates cherry,tomatito,tomatitos,tomates cereza|18|0.9|3.9|0.2|0|2.6|1.2|5|15|V|.65|4
+Tomate verde|tomate verde,tomatillo,tomatillos,tomates verdes,miltomate|32|1|5.8|1|0.1|3.9|1.9|1|40|V|.6|3
+Tomate triturado|tomate triturado,tomate natural triturado,tomate en conserva,pure de tomate,tomate molido,tomate rallado,tomates en lata,tomate en lata,pulpa de tomate,passata,tomates pelados|32|1.6|7|0.2|0|4.6|1.6|130|400|D|1|1.8
+Salsa de tomate|salsa de tomate,tomate frito,salsa de jitomate,salsa pomarola,salsa para pasta,salsa napolitana,salsa marinara,salsa pizza,salsa para pizza|70|1.5|9|3|0.4|6.5|1.5|420|400|D|1|2.2
+Tomate concentrado|tomate concentrado,concentrado de tomate,extracto de tomate,pasta de tomate|82|4.3|19|0.5|0.1|12|4.1|60|15|D|1.1|5
+Tomate seco|tomate seco,tomates secos,tomates deshidratados|258|14|55|3|0.4|37|12|247|8|D|.4|14
+Pimiento rojo|pimiento rojo,pimiento morron,pimenton rojo,morron,pimiento,pimientos,pimenton,morron rojo,aji morron,chile morron,pimiento morron rojo,pimentones,morrones,pimientos rojos|31|1|6|0.3|0|4.2|2.1|4|160|V|.55|3
+Pimiento verde|pimiento verde,pimientos verdes,pimiento italiano,morron verde,pimenton verde,pimientos de padron,pimiento de padron|20|0.9|4.6|0.2|0.1|2.4|1.7|3|110|V|.55|2.6
+Pimiento amarillo|pimiento amarillo,morron amarillo,pimenton amarillo|27|1|6.3|0.2|0|4|0.9|2|160|V|.55|3.5
+Pimiento del piquillo|pimiento del piquillo,pimientos del piquillo,piquillo,pimientos asados,pimiento asado|30|1|5|0.2|0|4|2|300|25|D|.8|9
+Chile fresco|chile,chiles,jalapeno,jalapenos,chile serrano,chiles serranos,guindilla fresca,aji,ajies,rocoto,aji amarillo,aji verde,aji limo,chile verde,chile habanero,aji dulce,ajies dulces,chile poblano,chiles poblanos,poblano|40|1.9|8.8|0.4|0|5.3|1.5|9|25|V|.6|6
+Chile seco|chile guajillo,chile ancho,chile pasilla,chile de arbol,chile seco,chile chipotle,chipotle,guindilla,guindillas,cayena,pimienta cayena,nora,noras,aji panca,chile mulato,chile en polvo,aji molido,merken,pimiento choricero,cayenas,chile piquin,chiles de arbol|300|11|55|9|1|25|25|90|4|E|.5|22
+Zanahoria|zanahoria,zanahorias|41|0.9|9.6|0.2|0|4.7|2.8|69|80|V|.55|1.3
+Patata|patata,patatas,papa,papas,papa blanca,papas blancas,papa amarilla,papas amarillas|77|2|17|0.1|0|0.8|2.2|6|170|V|.65|1.5
+Boniato|boniato,boniatos,batata,batatas,camote,camotes|86|1.6|20|0.1|0|4.2|3|55|220|V|.6|2.2
+Yuca|yuca,yucas,mandioca|160|1.4|38|0.3|0.1|1.7|1.8|14|400|V|.6|2.8
+Calabacín|calabacin,calabazitas,calabacines,zapallito,zapallitos,zucchini,calabacita,calabacitas,zapallo italiano|17|1.2|3.1|0.3|0.1|2.5|1|8|250|V|.55|2
+Calabaza|calabaza,zapallo,auyama,ahuyama,calabaza cabello|26|1|6.5|0.1|0.1|2.8|0.5|1|800|V|.55|1.8
+Berenjena|berenjena,berenjenas|25|1|6|0.2|0|3.5|3|2|280|V|.4|2.2
+Pepino|pepino,pepinos|15|0.7|3.6|0.1|0|1.7|0.5|2|250|V|.55|1.8
+Pepinillos|pepinillo,pepinillos|12|0.5|2.4|0.3|0.1|1.3|1|1200|25|D|.6|7
+Lechuga|lechuga,endivia,endivias,borraja,lechugas,hojas de lechuga,lechuga romana,canonigos,mezclum,escarola,endibia,endibias,brotes tiernos,ensalada variada,hoja de lechuga,cogollo,cogollos|15|1.4|2.9|0.2|0|0.8|1.3|28|300|V|.2|4
+Rúcula|rucula,berro,berros|25|2.6|3.7|0.7|0.1|2|1.6|27|80|V|.1|9
+Espinacas|espinaca,espinacas|23|2.9|3.6|0.4|0.1|0.4|2.2|79|200|V|.15|4.5
+Acelgas|acelga,acelgas|19|1.8|3.7|0.2|0|1.1|1.6|213|400|V|.2|2.2
+Kale|kale,col rizada|49|4.3|8.8|0.9|0.1|2.3|3.6|38|100|V|.2|8
+Repollo|repollo,col,col blanca,repollo morado,col lombarda,lombarda,col morada,repollo blanco,col china,pak choi,bok choy,hojas de repollo|25|1.3|5.8|0.1|0|3.2|2.5|18|900|V|.35|1.6
+Coles de Bruselas|coles de bruselas,col de bruselas|43|3.4|9|0.3|0.1|2.2|3.8|25|15|V|.5|4
+Brócoli|brocoli,brecol,broccoli|34|2.8|6.6|0.4|0|1.7|2.6|33|400|V|.35|2.8
+Coliflor|coliflor,coliflores,romanesco|25|1.9|5|0.3|0.1|1.9|2|30|700|V|.4|2.4
+Apio|apio,ramas de apio,apios,celery,apio espana|16|0.7|3|0.2|0|1.3|1.6|80|40|V|.45|2.5
+Espárragos|esparrago,esparragos,trigueros,esparragos trigueros,esparragos verdes,esparragos blancos|20|2.2|3.9|0.1|0|1.9|2.1|40|18|V|.5|8
+Alcachofa|alcachofa,alcachofas,corazones de alcachofa,alcaucil,alcauciles|47|3.3|10.5|0.2|0|1|5.4|94|120|V|.5|4
+Champiñones|champinon,champinones,hongo,hongos,portobello,champinones portobello|22|3.1|3.3|0.3|0.1|2|1|5|18|V|.35|5
+Setas|seta,setas,shiitake,setas shiitake,boletus,niscalos,niscalo,hongos secos,setas de cultivo,setas de cardo,gurumelos,rebozuelos,trufa,trufa negra|30|2.7|5|0.4|0.1|2|2.5|8|20|V|.3|12
+Judías verdes|judias verdes,judia verde,ejote,ejotes,chaucha,chauchas,vainitas,vainita,habichuelas verdes,porotos verdes|31|1.8|7|0.2|0.1|3.3|2.7|6|8|V|.5|4
+Guisantes|guisante,guisantes,arveja,arvejas,chicharo,chicharos,arvejas verdes|81|5.4|14|0.4|0.1|5.7|5.7|5|1|V|.65|3
+Edamame|edamame|121|12|9|5|0.6|2.2|5|6|3|V|.6|7
+Habas|haba,habas,habitas|88|7.9|17.6|0.7|0.1|9|7.5|25|3|V|.6|4
+Maíz dulce|maiz,choclo,choclos,elote,elotes,granos de maiz,maiz dulce,maiz tierno,mazorca,mazorcas,mazorcas de maiz,mazorca de maiz,granos de elote,maiz en grano,jojoto,jojotos,maiz cancha|86|3.3|19|1.4|0.2|6.3|2.7|15|150|V|.65|4
+Remolacha|remolacha,remolachas,betarraga,betarragas,betabel,betabeles|43|1.6|9.6|0.2|0|6.8|2.8|78|130|V|.6|2.2
+Nabo|nabo,nabos,chirivia,daikon,rabano,rabanos,rabanito,rabanitos,colinabo,jicama,chayote,chayotes|25|0.9|6|0.1|0|3.5|1.8|45|100|V|.55|2
+Hinojo|hinojo,bulbo de hinojo,bulbos de hinojo|31|1.2|7.3|0.2|0.1|3.9|3.1|52|230|V|.4|3
+Nopales|nopal,nopales|16|1.3|3.3|0.1|0|1.2|2.2|21|90|V|.5|4
+Huitlacoche|huitlacoche,cuitlacoche|30|1.6|4|0.5|0.1|1.5|2|10|100|V|.5|15
+Brotes de soja|brotes de soja,brotes de soya,germinado de soja,germinado de soya,frijolito chino,diente de dragon,brotes,germinados,raices chinas|30|3|6|0.2|0|4|1.8|6|100|V|.35|5
+Verduras variadas|verdura,verduras,menestra,hortalizas,vegetales,verduras mixtas,macedonia de verduras,ensaladilla,pisto,verduras para caldo|45|2.3|8|0.3|0.1|3.5|3|30|200|V|.5|3
+Algas|alga,algas,nori,alga nori,wakame,kombu|45|6|9|0.6|0.2|0.5|4|800|3|D|.1|80
+Jengibre|jengibre,kion,gengibre|80|1.8|17.8|0.8|0.2|1.7|2|13|30|V|.6|7
+Perejil|perejil,perejil picado|36|3|6.3|0.8|0.1|0.9|3.3|56|10|V|.15|10
+Cilantro|cilantro,culantro,cilantro fresco|23|2.1|3.7|0.5|0|0.9|2.8|46|10|V|.15|12
+Hierbas frescas|albahaca,hierba buena,tallos de citronela,tallo de citronela,cilandro,hojas de albahaca,hierba buena,tallos de citronela,tallo de citronela,cilandro,menta,hierbabuena,yerbabuena,hojas de menta,eneldo,epazote,estragon,salvia,cebollino fresco,huacatay,perifollo,hoja santa,citronela,hierba limon,hierba luisa,lemongrass|35|3|5|0.7|0.1|0.8|3|20|8|V|.12|15
+Aguacate|aguacate,aguacates,palta,paltas|160|2|8.5|14.7|2.1|0.7|6.7|7|170|F|.65|5.5
+Guacamole|guacamole|155|2|8|14|2|1|6|350|200|D|1|9
+Limón|limon,limones,zumo de limon,jugo de limon,limon verde,lima,limas,zumo de lima,jugo de lima,limon sutil,ralladura de limon,cascara de limon,piel de limon,limon amarillo,limon criollo|25|0.9|7|0.3|0|2|1.5|2|70|F|1|2.2
+Naranja|naranja,naranjas,mandarina,mandarinas,zumo de naranja,jugo de naranja,ralladura de naranja,cascara de naranja,toronja,pomelo,naranja agria,clementinas,piel de naranja|47|0.9|11.7|0.1|0|9.3|1.8|0|180|F|1|1.8
+Manzana|manzana,manzanas,manzana verde,manzanas verdes,manzana roja,zumo de manzana,compota de manzana,pure de manzana|52|0.3|13.8|0.2|0|10.4|2.4|1|170|F|.55|2.2
+Pera|pera,peras,membrillo,membrillos|57|0.4|15|0.1|0|9.8|3.1|1|170|F|.6|2.4
+Plátano|platano,platanos,banana,bananas,banano,bananos,guineo,guineos,cambur,cambures|89|1.1|22.8|0.3|0.1|12.2|2.6|1|120|F|.65|1.8
+Plátano macho|platano macho,platanos machos,platano verde,platanos verdes,platano maduro,platanos maduros,platano canario,bellaco|122|1.3|32|0.4|0.1|15|2.3|4|220|F|.65|2.6
+Fresas|fresa,fresas,frutilla,frutillas,freson,fresones|32|0.7|7.7|0.3|0|4.9|2|1|15|F|.6|5
+Frutos rojos|frutos rojos,frutos del bosque,arandano,arandanos,frambuesa,frambuesas,mora,moras,zarzamora,zarzamoras,grosella,grosellas,frutas del bosque,frutos silvestres|50|1|12|0.4|0|7|4.5|1|2|F|.6|11
+Melocotón|melocoton,melocotones,durazno,duraznos,nectarina,nectarinas,albaricoque,albaricoques,damasco,damascos,paraguayo,melocoton en almibar,duraznos en almibar,durazno en almibar|50|0.9|12|0.2|0|10|1.6|3|140|F|.65|3
+Ciruela|ciruela,ciruelas|46|0.7|11.4|0.3|0|9.9|1.4|0|60|F|.6|3
+Cerezas|cereza,cerezas,guinda,guindas,picotas,cerezas al marrasquino|63|1.1|16|0.2|0|12.8|2.1|0|8|F|.6|7
+Uvas|uva,uvas|69|0.7|18|0.2|0.1|15.5|0.9|2|5|F|.6|3.5
+Piña|pina,pinas,anana,rodajas de pina,zumo de pina,jugo de pina,pina en almibar,ananas|50|0.5|13|0.1|0|9.9|1.4|1|900|F|.65|2.5
+Mango|mango,mangos,papaya,maracuya,parchita,guayaba,guayabas,fruta de la pasion,chirimoya,guanabana,lucuma,tamarindo,pulpa de maracuya,mamey,lulo,pitahaya,granadilla,litchi,lichis|60|0.8|15|0.4|0.1|12.5|2.5|2|250|F|.65|4.5
+Kiwi|kiwi,kiwis|61|1.1|14.7|0.5|0|9|3|3|80|F|.65|4
+Melón|melon,melones,sandia,sandias|32|0.8|7.9|0.2|0|7|0.6|8|1500|F|.6|1.5
+Granada|granada,granadas|83|1.7|18.7|1.2|0.1|13.7|4|3|250|F|.6|4
+Higos|higo,higos,breva,brevas|74|0.8|19|0.3|0.1|16|2.9|1|45|F|.6|6
+Fruta variada|fruta,frutas,macedonia,coctel de frutas,frutas confitadas,fruta confitada,fruta escarchada|65|0.6|16|0.2|0|13|2|3|150|F|.65|3.5
+Caqui|caqui,caquis,persimon|70|0.6|18.6|0.2|0|12.5|3.6|1|170|F|.65|2.8
+Pasas|pasas,uvas pasas,uva pasa,pasas de uva,sultanas,uvas pasa,pasas sultanas|299|3.1|79|0.5|0.1|59|3.7|11|1|D|.6|9
+Fruta deshidratada|orejones,datil,datiles,ciruelas pasas,ciruela pasa,higos secos,arandanos secos,arandanos deshidratados,albaricoques secos,ciruelas secas|270|2.5|70|0.4|0|58|7|5|9|D|.6|10
+Pechuga de pollo|pechuga de pollo,pechugas de pollo,pechuga,pechugas,filetes de pollo,filete de pollo,suprema de pollo,supremas de pollo,filetes de pechuga de pollo,filetes de pechuga,pollo cocido,pollo desmechado,pollo desmenuzado,tiras de pollo,carne de pollo|120|22.5|0|2.6|0.6|0|0|60|200|C|.6|7.5
+Pollo|pollo,pollos,muslo de pollo,muslos de pollo,muslos,contramuslo,contramuslos,contramuslo de pollo,contramuslos de pollo,alitas de pollo,alitas,alas de pollo,jamoncitos de pollo,pollo entero,presas de pollo,pollo troceado,encuentros de pollo,piernas de pollo,trutros,gallina,pollo de corral|185|18.5|0|12|3.3|0|0|75|180|C|.6|4.8
+Pavo|pavo,pechuga de pavo,muslo de pavo,carne de pavo,filetes de pavo,carne picada de pavo|125|21|0|4|1.1|0|0|70|900|C|.6|8
+Fiambre de pavo|jamon de pavo,fiambre de pavo,pavo en lonchas,pechuga de pavo en lonchas,lonchas de pavo|105|17|3|2.5|0.8|1|0|900|20|C|.6|10
+Pato|pato,magret,magret de pato,codorniz,codornices,perdiz,perdices,faisan,confit de pato,pichones|200|18|0|14|4|0|0|70|200|C|.6|16
+Foie|foie,foie gras,pate,pates,foie-gras,pate de campana|400|11|4|38|12|2|0|690|100|C|1|30
+Conejo|conejo,liebre|136|20|0|5.6|1.7|0|0|41|1100|C|.6|8
+Carne picada mixta|carne picada,carne molida,carne picada mixta,carne picada de ternera y cerdo|235|17.5|0|18|7|0|0|70|500|C|.7|8.5
+Carne picada de pollo|carne picada de pollo,pollo picado,pollo molido|145|18|0|8|2.2|0|0|65|500|C|.7|7.5
+Ternera|ternera,carne de ternera,carne de res,res,vacuno,carne de vacuno,vaca,carne de vaca,buey,bistec,bistecs,bife,bifes,filetes de ternera,filete de ternera,carne picada de ternera,carne molida de res,carne vacuna,lomo de res,lomo fino,falda,falda de res,solomillo de ternera,redondo,redondo de ternera,morcillo,osobuco,ossobuco,arrachera,posta,sobrebarriga,muchacho redondo,cuadril,nalga,peceto,matambre,vacio,carne,carne magra,carne para guisar,roast beef,entrana,carne para estofar,carne de vacuno picada,asado de tira,ternera para brocheta,milanesas,carne asada,carne de cocido,ropa vieja,machaca,carne mechada,cecina,filet mignon,aguja de ternera,jarrete,carnaza,tira de asado|180|20.5|0|10.5|4.2|0|0|62|180|C|.65|13
+Entrecot|entrecot,entrecots,chuleton,chuletones,ribeye,rib eye,t-bone,costilla de res,costillas de res|250|19|0|19|8|0|0|58|280|C|.65|22
+Cerdo|cerdo,carne de cerdo,lomo de cerdo,lomo,solomillo de cerdo,solomillo,solomillos,chuletas de cerdo,chuleta de cerdo,chuletas,chuleta,magro de cerdo,magro,puerco,carne de puerco,carne de chancho,filetes de lomo de cerdo,filetes de lomo,pulpa de cerdo,cinta de lomo,cochino,pierna de cerdo,pernil,pernil de cerdo,lomo embuchado,cochinillo,lechon,pierna de puerco,lomo de puerco,carne de cochino|165|21|0|8.5|3|0|0|58|180|C|.65|8
+Cerdo ibérico|secreto,secreto iberico,presa iberica,pluma iberica,aguja de cerdo,bondiola,carrillera,carrilleras,carrilladas,carrillada,paleta de cerdo,codillo,codillos|225|18|0|16.5|6|0|0|60|200|C|.65|12
+Costillas de cerdo|costilla,costillas,costillas de cerdo,costilla de cerdo,costillar,costillar de cerdo,costillitas|260|16.5|0|21|7.8|0|0|75|700|C|.65|7.5
+Panceta|panceta,panceta de cerdo,papada,tocino,tocino fresco,tocino de cerdo,chicharron,chicharrones,chicharron de cerdo|400|13|0|38|13.5|0|0|500|150|C|.65|8
+Bacon|bacon,beicon,tocineta,panceta ahumada,tocino ahumado,tocino entreverado,tiras de tocino,lonchas de tocino,lonchas de bacon,rebanadas de tocino|390|14|1|37|12.5|1|0|1300|18|C|.6|12
+Cordero|cordero,carne de cordero,pierna de cordero,paletilla de cordero,cabrito,carne picada de cordero,borrego,cabeza de cordero|230|17.5|0|17.5|7.5|0|0|65|400|C|.65|15
+Casquería|higado,higados,higaditos,callos,rinones,rinon,mollejas,sesos,mondongo,lengua,corazon de res,manitas de cerdo,oreja de cerdo,manos de cerdo,patas de cerdo,criadillas,menudencias,menudillos,pata de cerdo,menudo,higado de ternera,higaditos de pollo,patitas de cerdo,lengua de res,tripa,mollejas de ternera,rabo de toro,rabo de buey|160|18|1.5|9|3.2|0|0|85|300|C|.65|6
+Jamón serrano|jamon serrano,jamon iberico,jamon crudo,jamon,taquitos de jamon,tacos de jamon,lonchas de jamon serrano,prosciutto,virutas de jamon,jamon curado,hueso de jamon|240|30|0.5|13|4.5|0|0|2200|15|C|.6|18
+Jamón cocido|jamon cocido,jamon york,jamon de york,jamon dulce,lonchas de jamon york,lonchas de jamon cocido,lacon,mortadela,jamon de pierna,jamon dulce o york,pastrami|125|17.5|2|5|1.7|1|0|980|22|C|.6|10
+Chorizo|chorizo,chorizos,longaniza,longanizas,sobrasada,chistorra,salchichon,fuet,salami,pepperoni,peperoni,linguica,chorizo parrillero,butifarra,butifarras,botifarra|400|21|2|34|13|1|0|1300|80|C|.6|11
+Morcilla|morcilla,morcillas,moronga|340|14|10|28|11|1|1|900|100|C|.6|8
+Salchichas|salchicha,salchichas,salchichas frescas,salchichas frankfurt,salchichas de frankfurt,vienesas,perritos calientes,hot dogs,salchicha italiana|280|13|3|24|8.8|1|0|850|50|C|.6|7
+Hamburguesas|hamburguesa de ternera,hamburguesas,albondigas,hamburguesa|240|17|3|18|7|0|0|400|110|C|.6|9
+Salmón|salmon,salmon fresco,filetes de salmon,lomos de salmon,lomo de salmon|208|20.4|0|13.4|3.1|0|0|59|160|P|.6|18
+Salmón ahumado|salmon ahumado,trucha ahumada,bacalao ahumado,ahumados|172|23|0.5|9|1.8|0|0|1200|20|P|.6|32
+Atún fresco|atun fresco,filetes de atun,filete de atun,bonito fresco,lomo de atun,bonito,rodajas de bonito,ventresca,lomo de bonito,atun rojo,atun o marlin fresco|144|23.3|0|4.9|1.3|0|0|39|180|P|.6|20
+Atún en conserva|atun,atun en conserva,atun en lata,lata de atun,latas de atun,atun en aceite,atun al natural,bonito en conserva,bonito del norte,latitas de atun,atun desmenuzado,atun claro|175|26|0|7.5|1.3|0|0|350|80|P|.7|12
+Merluza|merluza,pescadilla,filetes de merluza,lomos de merluza,merluza congelada,pijota|86|17.2|0|1.8|0.4|0|0|80|180|P|.6|12
+Bacalao|bacalao,bacalao desalado,lomos de bacalao,migas de bacalao,bacalao fresco,bacalao desmigado,bacalao salado|90|20|0|0.7|0.1|0|0|350|180|P|.6|16
+Pescado blanco|pescado,pescado blanco,filetes de pescado,tilapia,dorada,doradas,lubina,lubinas,lenguado,lenguados,rape,corvina,mero,rodaballo,panga,gallo,perca,robalo,cazon,huachinango,pargo,besugo,emperador,pez espada,reineta,congrio,trucha,truchas,cabeza de pescado,palometa,salmonete,salmonetes,mojarra,mojarras,pejerrey,raya,mahi mahi,pescados,cola de rape,sierra,marlin,halibut,fletan,brotola,rosada|105|19.5|0|2.8|0.6|0|0|75|200|P|.6|14
+Pescado azul|sardina,sardinas,caballa,caballas,boqueron,boquerones,anchoveta,jurel,chicharro,chicharros,sardinas frescas,arenque|165|19|0|9.5|2.5|0|0|85|45|P|.6|7
+Anchoas|anchoa,anchoas,filetes de anchoa,filetes de anchoas,filete de anchoa|210|28.9|0|9.7|2.2|0|0|3600|4|P|.8|40
+Gambas|gamba,gambas,langostino,langostinos,camaron,camarones,gambas peladas,colas de langostino,colas de camaron,camaron seco,gambon,gambones,cigala,cigalas,carabineros,gambas arroceras,quisquillas,colas de gambas|90|19.5|0.5|0.9|0.2|0|0|230|12|P|.6|15
+Calamar|calamar,calamares,chipiron,chipirones,sepia,sepias,jibia,pota,anillas de calamar,choco,chocos,tinta de calamar,calamarcitos,puntillitas|90|15.6|3|1.4|0.4|0|0|160|130|P|.6|12
+Pulpo|pulpo,patas de pulpo,pulpitos,pulpo cocido|85|15.5|2|1|0.2|0|0|250|700|P|.6|24
+Mejillones|mejillon,mejillones,choros,choritos,cholgas,choros zapato,mejillones en escabeche|86|11.9|3.7|2.2|0.4|0|0|286|10|P|.5|4
+Almejas|almeja,almejas,berberecho,berberechos,navajas,navaja,machas,chirlas,coquinas,conchas,ostiones,ostras,vieira,vieiras,conchas negras,conchas de abanico,volandeiras,zamburinas,loco,locos|80|14|3.5|1|0.2|0|0|400|12|P|.5|14
+Marisco variado|marisco,mariscos,mariscada,mixtura de mariscos,cangrejo,carne de cangrejo,jaiba,buey de mar,langosta,bogavante,centollo,necora,necoras,caracoles,cocktail de mariscos,preparado de paella,cangrejos,centolla|85|17|1.5|1.2|0.2|0|0|320|200|P|.6|18
+Surimi|surimi,palitos de cangrejo,palitos de surimi,gulas,palitos de mar,kanikama,barritas de surimi|99|7.6|15|0.9|0.2|6|0|840|17|P|.6|9
+Huevas|hueva,huevas,caviar,huevas de mujol,huevas de salmon,masago,tobiko|180|22|3|9|2|0|0|1700|20|P|1|60
+Huevo|huevo,huevos,huevos cocidos,huevo cocido,huevo duro,huevos duros,huevos camperos,huevos de codorniz,huevos medianos,huevos grandes,huevo batido,huevos enteros|143|12.6|0.7|9.5|3.1|0.4|0|142|58|L|1|3.6
+Clara de huevo|clara,claras,clara de huevo,claras de huevo|52|10.9|0.7|0.2|0|0.7|0|166|34|L|1|4.5
+Yema de huevo|yema,yemas,yema de huevo,yemas de huevo|322|15.9|3.6|26.5|9.6|0.6|0|48|18|L|1|4.5
+Leche|leche,leche entera,leche semidesnatada,leche desnatada,leche fresca,leche sin lactosa,leche liquida,leche descremada,leche tibia,leche de vaca,leche fria|55|3.2|4.8|2.6|1.6|4.8|0|44|200|L|1.03|0.95
+Leche evaporada|leche evaporada,leche ideal,media crema|134|6.8|10|7.6|4.6|10|0|106|390|L|1.05|4
+Leche condensada|leche condensada,lechera|321|7.9|54|8.7|5.5|54|0|127|390|L|1.3|4.5
+Leche en polvo|leche en polvo|496|26|38|27|17|38|0|371|30|L|.5|9
+Dulce de leche|dulce de leche,manjar,manjar blanco,cajeta,arequipe,manjarblanco|315|6.8|55|7.4|4.5|50|0|129|300|D|1.3|7
+Bebida vegetal|bebida vegetal,leche vegetal,leche de almendras,leche de almendra,leche de soja,leche de avena,bebida de soja,leche de soya,bebida de avena,bebida de almendras,leche de arroz|38|1.5|5|1.5|0.2|3|0.4|45|200|D|1.02|1.8
+Leche de coco|leche de coco,crema de coco,nata de coco,agua de coco|190|2|4|19|17|2.5|0.5|15|400|D|1|5
+Nata|nata,crema de leche,nata liquida,nata para montar,nata para cocinar,crema para batir,nata montada,crema doble,crema chantilly,crema batida,crema fresca,crema acida,crema agria,crema,crema liquida,creme fraiche,crema espesa|300|2.3|3.5|31|19.5|3.3|0|35|200|L|1|4.5
+Yogur natural|yogur,yogur natural,yogurt,yogurt natural,yogures,yogur griego,yogurt griego,yogur de limon,yogur de fresa,kefir,yogur desnatado,labneh,skyr,yogures naturales,yogures griegos|75|4.5|5|3.8|2.4|4.8|0|50|125|L|1.03|2.8
+Mantequilla|mantequilla,manteca,mantequilla sin sal,mantequilla derretida,ghee,manteca vegetal,mantequilla fundida,mantequilla sin lactosa|717|0.9|0.1|81|51|0.1|0|200|125|L|.95|9
+Margarina|margarina,margarina vegetal|717|0.2|0.7|80|17|0|0|700|100|L|.95|4.5
+Manteca de cerdo|manteca de cerdo,manteca de cochino,grasa de cerdo|900|0|0|100|39|0|0|0|50|D|.92|5
+Queso rallado|queso rallado,queso,quesos,queso gruyer,queso gruyere,gruyere,queso emmental,emmental,queso cheddar,cheddar,queso edam,queso gouda,gouda,queso amarillo,queso para fundir,queso en lonchas,lonchas de queso,queso tierno,queso semicurado,queso manchego,queso oaxaca,queso chihuahua,queso provolone,provolone,queso para gratinar,queso americano,lonchas de queso fundido,queso fundido,quesillo,queso de cabrales,queso mantecoso,queso havarti,cuatro quesos,raclette,quesitos,quesito,queso asadero,queso curado,queso provola,queso fontina,sabanas de queso|365|24|2|29.5|18|1|0|750|25|L|.42|11
+Queso parmesano|parmesano,queso parmesano,parmesano rallado,queso parmesano rallado,grana padano,pecorino,queso pecorino,queso anejo,queso cotija|400|36|3|27|17.5|0.5|0|1400|40|L|.42|20
+Queso mozzarella|mozzarella,queso mozzarella,mozarella,queso mozarella,muzzarella,queso muzzarella,burrata,mozzarella fresca,bolas de mozzarella|275|20|2.5|20.5|12.5|1|0|550|125|L|.45|9
+Queso azul|queso azul,roquefort,queso roquefort,cabrales,gorgonzola,queso gorgonzola,queso cabrales|353|21|2.3|29|18.5|0.5|0|1150|100|L|.5|16
+Queso de cabra|queso de cabra,rulo de queso de cabra,rulo de cabra,queso brie,brie,camembert,queso camembert,torta del casar|320|19|1|26.5|17.5|0.5|0|600|200|L|.5|14
+Queso feta|feta,queso feta,halloumi,queso halloumi,paneer,queso paneer|275|15|3.5|22|15|3|0|1050|200|L|.5|12
+Queso fresco|queso fresco,queso blanco,requeson,ricotta,queso ricotta,queso burgos,queso de burgos,queso cottage,cottage,ricota,queso batido,cuajada,queso panela,queso ranchero,queso llanero,queso costeno,queso campesino|170|11|4|12|7.8|3|0|350|250|L|.8|8
+Queso crema|queso crema,queso filadelfia,philadelphia,queso philadelphia,mascarpone,queso mascarpone,queso de untar,queso para untar,queso untable,filadelfia,queso cremoso|310|6|4.5|30|18.5|3.5|0|320|200|L|1|8
+Helado|helado,helados,helado de vainilla,bolas de helado|207|3.5|24|11|6.8|21|0.7|80|65|L|.6|6
+Harina de trigo|harina,harina de trigo,harina de fuerza,harina de reposteria,harina comun,harina leudante,harina todo uso,harina 0000,harina 000,harina con levadura,harina tamizada,harina para rebozar,harina floja,harina sin preparar,harina preparada|362|10.5|75|1|0.2|0.5|2.9|2|100|D|.55|1
+Harina integral|harina integral,harina de espelta,harina de centeno,harina de trigo integral,salvado,salvado de trigo,salvado de avena,germen de trigo|340|13|66|2.3|0.4|0.5|10.5|3|100|D|.5|1.9
+Harina de maíz|harina de maiz,harina de maiz precocida,harina pan,masa de maiz,masa para tortillas,harina de maiz nixtamalizado,maseca,masa harina,polenta,harina de maiz amarillo,harina de maiz blanco,masa para tamales|362|7.5|77|3.2|0.5|0.8|6|5|100|D|.6|2
+Harina de garbanzo|harina de garbanzo,harina de garbanzos|387|22|58|6.7|0.7|10.8|10.8|64|100|D|.45|3.5
+Harina de arroz|harina de arroz,harina de almendra,harina de almendras,harina sin gluten,harina de coco,harina de yuca,almidon de yuca,harina de trigo sarraceno,harina de avena,tapioca,harina de quinoa|380|8|72|6|1|1.5|5|5|100|D|.55|4.5
+Maicena|maicena,fecula de maiz,almidon de maiz,maizena,fecula de patata,harina fina de maiz,fecula,fecula de papa|370|0.3|90|0.1|0|0|0.9|9|20|D|.6|4
+Levadura|levadura,polvos para hornear,levadura quimica,polvo de hornear,polvo para hornear,polvos de hornear,levadura en polvo,levadura fresca,levadura seca,levadura de panadero,levadura royal,royal,bicarbonato,bicarbonato de sodio,bicarbonato sodico,impulsor,levadura fresca de panaderia,levadura seca de panadero,cremor tartaro,levadura prensada|120|10|25|1|0|0|8|4000|15|D|.8|12
+Pan rallado|pan rallado,pan molido,panko,migas de pan,galleta molida,pan rallado o molido|380|12|72|4.5|1|5.5|4.5|600|100|D|.4|3
+Pan|pan,barra de pan,rebanadas de pan,pan duro,pan de molde,pan integral,pan frances,baguette,rebanada de pan,pan de barra,miga de pan,pan de hamburguesa,panes de hamburguesa,pan de pueblo,hogaza,pan de pita,panes de pita,pan arabe,pan lactal,chapata,ciabatta,bollos,pan tostado,pan de molde sin corteza,molletes,panecillos,panes,pan blanco,rebanadas de pan de molde,pan de caja,bolillo,bolillos,telera,teleras,panes de perrito,pan de perritos,tostadas,biscotes,picatostes,pan de miga,marraqueta,pan de sandwich,panes bao,pan brioche,brioche,bagels,croissant,croissants,naan,pan de ajo,torta fria,pan de centeno|265|9|50|3|0.6|4.5|3|490|45|B|.25|3
+Tortillas de trigo|tortilla de trigo,tortillas de trigo,tortillas de harina,tortilla de harina,tortillas para fajitas,wraps,fajitas,tortilla para fajitas,tortillas de burrito|310|8|51|8|2.5|3|3|650|45|B|.4|6
+Tortillas de maíz|tortilla de maiz,tortillas de maiz,tortilla,tortillas,tostadas de maiz,totopos,nachos,tostadas horneadas,taco shells,totopo|250|6|48|4|0.6|1|6.5|150|28|B|.3|4.5
+Hojaldre|hojaldre,lamina de hojaldre,laminas de hojaldre,masa de hojaldre,plancha de hojaldre,placa de hojaldre,masa hojaldrada,masa para empanadas,masa de empanada|390|6.5|40|23|10.5|2|2|450|230|L|.6|7
+Masa quebrada|masa quebrada,masa brisa,masa brise,pasta brisa,masa para tarta,pascualina,masa de tarta,pasta quebrada,lamina de masa quebrada,base de tarta|410|6|45|23|10|3|2|400|230|L|.6|7
+Masa de pizza|masa de pizza,base de pizza,masa para pizza,bases de pizza,pizza,prepizza|270|8|50|4|0.8|3|2.5|550|260|L|.6|5
+Pasta filo|pasta filo,masa filo,hojas de pasta filo,masa wonton,pasta brick,hojas de brick,masa de arroz,obleas para gyozas|300|8|60|3|0.5|1|2|400|25|L|.4|9
+Pasta|pasta,espagueti,espaguetis,spaghetti,spaghettis,macarrones,macarron,tallarines,tallarin,espirales,fusilli,penne,lazos,pasta corta,pasta seca,coditos,plumas,conchitas,fetuccini,fettuccine,fetuccine,tagliatelle,linguine,linguini,rigatoni,tiburones,helices,pasta integral,placas de lasana,laminas de lasana,lasana,placas de canelones,canelones,canelon,cintas,pajaritas,cabello de angel,caracolas,tortiglioni,pluma,macaroni,laminas de pasta,placas para lasana,galets,pasta de colores,farfalle,pappardelle,laminas de canelones,orecchiette,orzo,bucatini,munición,laminas de lasana precocida,pasta fresca,pasta de lasana|358|12.5|72|1.5|0.3|2.7|3.2|6|10|D|.45|2
+Fideos|fideo,fideos,fideos finos,fideos gruesos,fideo de cabellin,fideos cabello de angel,fideos de fideua|358|12.5|72|1.5|0.3|2.7|3.2|6|200|D|.45|2
+Fideos asiáticos|fideos chinos,fideos de arroz,noodles,ramen,fideos ramen,udon,fideos udon,soba,fideos soba,fideos de soja,fideos vermicelli,vermicelli,tallarines de arroz,tallarines chinos,fideos somen,yakisoba,fideos de huevo,fideos japoneses,fideos yakisoba,fideo chino,fideos de vermicelli,noodle|350|9|75|1.5|0.3|1|2|300|100|D|.45|6
+Pasta rellena|ravioli,raviolis,tortellini,tortellinis,tortelini,agnolotti,sorrentinos|290|11|45|7.5|3|2.5|2.5|420|250|L|.5|7
+Ñoquis|noqui,noquis,gnocchi|165|4.5|34|1|0.3|0.5|2|380|250|L|.65|5
+Gyozas|gyoza,gyozas,dumplings,wonton,wontons|190|8|25|6.5|2|2|2|480|20|L|.6|9
+Arroz|arroz,arroz blanco,arroz bomba,arroz redondo,arroz largo,arroz basmati,arroz integral,arroz para sushi,arroz arborio,arroz carnaroli,arroz de grano largo,arroz jazmin,arroz de sushi,arroz japones,arroz glutinoso,arroz salvaje,pasteles de arroz,pasteles de arroz coreanos,arroz grano largo|355|7|79|0.6|0.2|0.1|1.4|3|100|D|.82|2
+Arroz cocido|arroz cocido,arroz blanco cocido,arroz cocinado,arroz blanco cocinado,arroz para sushi cocido,arroz hervido,risotto cocido|130|2.7|28|0.3|0.1|0|0.5|3|150|D|.7|1.2
+Cuscús|cuscus,couscous,cous cous,semola,bulgur,trigo,semola de trigo,trigo burgol,burgol,trigo tierno,trigo bulgur,cus cus,cebada,cebada perlada,mijo,trigo mote,mote,espelta|355|12|72|1.4|0.3|1|7|8|100|D|.75|3
+Quinoa|quinoa,quinua,amaranto,kiwicha|368|14|64|6|0.7|3|7|5|100|D|.72|7
+Quinoa cocida|quinoa cocida|120|4.4|21|1.9|0.2|0.9|2.8|7|150|D|.7|4
+Avena|avena,copos de avena,avena en hojuelas,hojuelas de avena,avena instantanea,granola,muesli|380|13|62|7|1.3|2|10|5|50|D|.4|2.6
+Cereales|cereales,copos de maiz,corn flakes,cereal,arroz inflado,maiz para palomitas,palomitas,maiz pira,maiz palomero|375|7.5|82|2|0.4|8|4|500|30|D|.15|6
+Garbanzos|garbanzo,garbanzos,garbanzos secos|364|19|61|6|0.6|10.7|17|24|200|D|.8|3
+Garbanzos cocidos|garbanzos cocidos,bote de garbanzos,garbanzos en conserva,garbanzos de bote,garbanzos en bote,garbanzos hervidos,falafel,hummus|139|7.5|21|2.6|0.3|3|7|240|400|D|.7|2.4
+Lentejas|lenteja,lentejas,lentejas rojas,lentejas pardinas,lentejas secas|353|25|60|1.1|0.2|2|20|6|200|D|.82|2.6
+Lentejas cocidas|lentejas cocidas,lentejas en conserva,lentejas de bote,bote de lentejas|105|8|17|0.4|0.1|1.5|7.5|230|400|D|.75|2.4
+Alubias|alubia,habichuela,gandul,frijolitos,alubias,judias,judias blancas,judias pintas,fabes,fabas,porotos,frijol,frijoles,caraotas,caraotas negras,frijoles negros,habichuelas,habichuelas rojas,frejoles,judiones,mongetes,porotos granados,frijol negro,frijol bayo,alubias blancas,alubias rojas,alubias negras,pallares,frijoles rojos,judias rojas,frijoles bayos,soja texturizada,soya texturizada,frijoles blancos,frijoles colorados,lupinos,altramuces,chochos,frijol canario,frejol,gandules,guandules,soja,soya|340|22|61|1.3|0.3|2.5|17|12|200|D|.8|4
+Alubias cocidas|alubias cocidas,judias cocidas,judias blancas cocidas,frijoles cocidos,frijoles negros cocidos,frijoles refritos,frijoles de lata,alubias de bote,alubias blancas cocidas,alubias rojas cocidas,porotos cocidos,frijoles en lata,frijoles de la olla,alubias negras cocidas|120|8|21|0.6|0.1|1|7|240|400|D|.75|2.4
+Tofu|tofu,tofu firme,tempeh,tofu ahumado,tofu sedoso|125|13.5|3|7.5|1.1|0.7|1.5|10|250|D|.8|9
+Seitán|seitan,gluten de trigo,proteina vegetal|140|25|6|1.8|0.3|0.5|1|400|250|D|.7|13
+Almendras|almendra,almendras,almendra molida,almendras molidas,almendra laminada,almendras laminadas,almendras crudas,almendras tostadas,almendras fileteadas,almendra picada|579|21|22|50|3.8|4.4|12.5|1|1.2|D|.55|14
+Nueces|nuez,nueces,nuez pecana,nueces pecanas,nuez picada,pecanas,nueces de castilla,pecana|654|15|14|65|6.1|2.6|6.7|2|5|D|.5|14
+Frutos secos|avellana,avellanas,cacahuete,cacahuetes,mani,manies,cacahuate,cacahuates,pistacho,pistachos,anacardo,anacardos,frutos secos,pinon,pinones,castanas de caju,nuez de la india,nueces de macadamia,semillas de marañon,frutos secos crudos,marañones,mani tostado,cacahuetes tostados,nueces de cajou,macadamias|600|22|20|50|6.5|5|8.5|10|1.5|D|.6|15
+Castañas|castana,castanas|213|2.4|46|2.3|0.4|11|8.1|3|10|D|.6|8
+Semillas|sesamo,semillas de sesamo,ajonjoli,semillas,semillas de chia,chia,semillas de amapola,semillas de girasol,pipas de girasol,pipas de calabaza,semillas de calabaza,pepitas de calabaza,linaza,semillas de lino,lino,pepita de calabaza,semillas de amaranto,amapola,semillas de ajonjoli,pepita,pepitas,pipas|560|19|22|48|6.5|0.5|13|15|9|D|.6|9
+Crema de cacahuete|crema de cacahuete,mantequilla de cacahuete,mantequilla de mani,manteca de mani,crema de cacahuate,mantequilla de cacahuate,tahini,tahin,pasta de sesamo,tahina,crema de sesamo,crema de almendras|600|23|18|51|8.5|7|7|250|200|D|1.05|11
+Coco rallado|coco,coco rallado,ralladura de coco,laminas de coco,coco deshidratado|600|6.5|22|58|52|8|15|35|400|D|.35|9
+Aceitunas|aceituna,aceitunas,olivas,aceitunas negras,aceitunas verdes,oliva,aceituna verde,aceituna negra,aceitunas rellenas,aceitunas sin hueso|145|1|3.8|15|2|0|3.3|1550|4|D|.6|8
+Alcaparras|alcaparra,alcaparras,alcaparrones|23|2.4|4.9|0.9|0.2|0.4|3.2|2350|3|D|.6|18
+Encurtidos|encurtidos,rajas de chile en escabeche,chiles en vinagre,chiles jalapenos en vinagre,chiles en escabeche,chile en vinagre,kimchi,chucrut,chiles curados,jalapenos en vinagre,rajas de jalapeno,banderillas|20|1.2|4|0.3|0|1.8|2|1000|25|D|.7|8
+Aceite de oliva|aceite de oliva,aceite de oliva virgen extra,aceite,aceite virgen extra,aceite de oliva virgen,aceite oliva,aove,aceite de oliva suave,aceite de oliva extra virgen,oliva virgen extra|884|0|0|100|14|0|0|2|10|D|.92|7
+Aceite de girasol|aceite de girasol,aceite vegetal,aceite de maiz,aceite neutro,aceite de canola,aceite para freir,aceite de cacahuete,aceite de semillas,aceite de soja,aceite girasol|884|0|0|100|11|0|0|0|10|D|.92|2.2
+Aceite de sésamo|aceite de sesamo,aceite de ajonjoli,aceite de trufa,aceite de coco,aceite de aguacate,aceite de achiote,aceite de nuez|884|0|0|100|18|0|0|0|10|D|.92|16
+Spray de aceite|spray de aceite,aceite en spray,spray para cocinar,spray antiadherente|884|0|0|100|14|0|0|0|1|D|.92|12
+Vinagre|vinagre,vinagre de vino,vinagre de jerez,vinagre blanco,vinagre de manzana,vinagre de vino blanco,vinagre de arroz,vinagre de modena,vinagre balsamico,vinagre de vino tinto,vinagre de sidra,balsamico,crema de vinagre balsamico,reduccion de vinagre|40|0|6|0|0|5|0|10|15|D|1|3
+Azúcar|azucar,azucar blanca,azucar blanco,azucar glas,azucar impalpable,azucar glass,azucar flor,azucar granulada,azucar vainillado,azucar avainillado,azucar en polvo,azucar vainillada,azucar granulado,azucar refinada,azucar comun,azucar pulverizada,fondant,azucar invertido,azucar lustre,azucar pulverizado,glucosa,azucar glace|395|0|99|0|0|99|0|1|100|D|.85|1.3
+Azúcar moreno|azucar moreno,azucar morena,panela,piloncillo,papelon,azucar rubia,azucar integral,chancaca,azucar mascabado,azucar mascabada,azucar negra,azucar de cana,azucar de coco,panela rallada,azucar moscabada|385|0.2|97|0|0|96|0|25|100|D|.85|2.4
+Edulcorante|edulcorante,stevia,sacarina,eritritol,endulzante,sucralosa,edulcorante liquido,splenda|20|0|5|0|0|0|0|1|5|D|.6|18
+Miel|miel,miel de abeja,miel de abejas,miel de maple,sirope,sirope de arce,sirope de agave,miel de cana,jarabe de arce,caramelo liquido,jarabe,almibar,caramelo,miel de agave,melaza,sirope de chocolate,miel de maiz,jarabe de maiz,sirope de fresa,sirope de caramelo,jarabe de agave|310|0.3|80|0|0|78|0.2|5|20|D|1.35|8
+Chocolate negro|chocolate,chocolate negro,chocolate para postres,chocolate fondant,chocolate amargo,chocolate de cobertura,pepitas de chocolate,chips de chocolate,chocolate semiamargo,chispas de chocolate,tableta de chocolate,cobertura de chocolate,chocolate para fundir,chocolate de mesa,chocolate 70,chocolate cobertura,chocolate oscuro,virutas de chocolate,fideos de chocolate,gotas de chocolate,chocolate puro,chocolate de taza,chocolate a la taza|546|5|58|33|19|46|7.5|20|100|D|.65|10
+Chocolate con leche|chocolate con leche,chocolate blanco,chocolatinas,nutella,crema de avellanas,crema de cacao,nocilla,crema de chocolate,m&m,lacasitos,bombones,kit kat,turron,turron blando,turron de jijona,cobertura blanca,chocolate de leche,kinder,crema de cacao y avellanas,chocolate blanco fundido,turron duro|545|7|57|32|17|55|2.5|75|100|D|.8|11
+Cacao en polvo|cacao,cacao en polvo,cacao puro,cocoa,cocoa en polvo,cacao puro en polvo,cacao amargo,chocolate en polvo,colacao,cacao en polvo sin azucar,polvo de cacao|280|19|30|14|8|5|30|20|10|D|.45|14
+Galletas|galleta,galletas,galletas maria,galletas digestive,galletas de soda,galletas saladas,bizcocho,bizcochos,soletillas,bizcochos de soletilla,galletas oreo,oreo,vainillas,galletitas,magdalenas,sobaos,bizcocho genoves,barquillos,galletas de chocolate,galletas de vainilla,plancha de bizcocho,bizcochuelo,pionono,cookies,galletas de mantequilla,galletas integrales,galletas saltinas,merengue,merengues,suspiros,galletas lotus,tartaletas,volovanes,galletas de jengibre|450|7|70|16|7.5|28|2.5|380|7|D|.4|5
+Mermelada|mermelada,mermeladas,confitura,mermelada de fresa,mermelada de tomate,dulce de membrillo,jalea,mermelada de naranja,mermelada de frambuesa,mermelada de melocoton,cabello de angel dulce,membrillo dulce,mermelada de albaricoque,mermelada de arandanos,dulce de guayaba,bocadillo de guayaba,mermelada de damasco,ate de membrillo,compota|260|0.4|65|0.1|0|60|1|15|20|D|1.3|6
+Gelatina|gelatina,hojas de gelatina,gelatina sin sabor,grenetina,gelatina neutra,gelatina en polvo,colapez,cola de pez,gelatina de fresa,gelatina de limon,laminas de gelatina,gelatina sin sabor en polvo,gelatina de frutilla|340|40|45|0.1|0|40|0|200|5|D|.8|30
+Agar agar|agar agar,agar,agar-agar|300|5|75|0.3|0|0|8|100|2|D|.6|90
+Caldo|caldo,caldo de pollo,caldo de verduras,caldo de carne,caldo de pescado,fumet,fumet de pescado,caldo de ave,fondo de carne,caldo vegetal,fondo de pescado,caldo de cocido,caldo de res,consome,agua de coccion,caldo casero,caldo de jamon,caldo dashi,dashi,fumet de marisco,caldo de vegetales,caldo de gallina,fondo de ave,caldo de marisco,caldo de camaron|8|0.8|0.6|0.3|0.1|0.3|0|300|1000|D|1|1.4
+Pastilla de caldo|pastilla de caldo,cubito de caldo,cubo de caldo,avecrem,pastilla de avecrem,caldo en polvo,cubito de caldo de pollo,cubo de caldo de pollo,cubito,cubo de consome,caldo de pollo en polvo,sazonador de pollo,consome de pollo en polvo,cubos de caldo,cubo maggi,cubitos de caldo,pastillas de caldo,concentrado de pollo,cubito maggi,consome en polvo,sobre de sopa,sopa de cebolla,sopa de sobre,sopa de cebolla de sobre,caldo concentrado,ajinomoto|220|12|22|10|5|5|0|18000|10|D|.8|12
+Salsa de soja|salsa de soja,salsa de soya,soja liquida,sillao,salsa soja,salsa soya,salsa de soja baja en sodio,soja baja en sal,tamari,salsa teriyaki,teriyaki,salsa de ostras,salsa de ostion,salsa hoisin,hoisin,salsa de pescado,nam pla,salsa tonkatsu,salsa okonomiyaki,salsa ponzu,salsa kikkoman|75|7|11|0.4|0|5|0.5|5000|150|D|1.1|9
+Mirin y sake|mirin,sake,vino de arroz,vino chino,vino shaoxing,licor de arroz|180|0.3|25|0|0|20|0|100|150|D|1|12
+Miso|miso,pasta de miso,miso blanco,miso rojo,gochujang,pasta de chile,pasta de chili,sambal,pasta de curry,pasta de curry rojo,pasta de curry verde,pasta de gochujang,doenjang|190|9|28|5|0.8|9|5|3600|200|D|1.1|14
+Mayonesa|mayonesa,alioli,mahonesa,lactonesa,salsa tartara,salsa cesar,salsa rosa,salsa golf,mayonesa ligera,salsa ranch,aderezo ranch,salsa cesar,mayonesa light|600|1|3|65|7|2|0|650|200|D|.95|5
+Kétchup|ketchup,catsup,salsa barbacoa,salsa bbq,barbacoa,salsa agridulce,salsa ketchup,salsa catsup,salsa brava,salsa de guayaba,salsa de arandanos|125|1|30|0.2|0|24|0.4|950|200|D|1.1|4
+Mostaza|mostaza,mostaza de dijon,mostaza antigua,mostaza dijon,mostaza en polvo,mostaza en grano|80|4.5|6|4|0.3|3|3|1150|10|D|1.05|8
+Salsa picante|tabasco,salsa picante,sriracha,salsa sriracha,salsa valentina,salsa de aji,salsa perrins,salsa worcestershire,salsa inglesa,salsa worcester,salsa perrin,perrins,salsa maggi,jugo maggi,wasabi,rabano picante,salsa tabasco,salsa chipotle,salsa de chile dulce,salsa magi,salsa bufalo,mojo picon,salsa verde,salsa taquera,salsa roja,harissa|75|1|16|0.5|0.1|10|0.8|1500|150|D|1|12
+Pesto|pesto,salsa pesto,pesto genoves,salsa romesco,romesco,pesto rojo,chimichurri|430|5|6|43|7|3|2|900|190|D|1|13
+Bechamel|bechamel,salsa bechamel,salsa blanca,besamel|140|4|10|9.5|5.5|5|0.4|280|500|D|1.05|3
+Salsa boloñesa|salsa bolonesa,bolonesa,ragu|120|7|7|7|2.5|4|1.2|420|400|D|1|5
+Crema pastelera|crema pastelera,natillas,natilla,custard,pudin,flan en polvo,flan,cuajada en polvo,crema catalana,preparado para flan,pudin de vainilla,flan de vainilla,polvo para natillas,budin|140|3.5|22|4|2|17|0|80|300|L|1.05|5
+Sal|sal,sal gruesa,sal fina,sal marina,flor de sal,sal gorda,sal de mar,sal maldon,sal yodada,sal parrillera,sal de ajo,sal rosa,sal de mesa,sal en escamas,sal y pimienta,sal y pimienta negra|0|0|0|0|0|0|0|38700|5|E|1.2|0.8
+Pimienta|pimienta,pimienta negra,pimienta blanca,pimienta molida,pimienta negra molida,pimienta en grano,pimientas,pimienta gorda,pimienta de jamaica,pimienta rosa,pimienta dulce,granos de pimienta,pimienta recien molida,pimientas negras|250|10|64|3.3|1|0.6|25|20|1|E|.5|25
+Pimentón|pimenton dulce,pimenton picante,pimenton de la vera,pimenton ahumado,pimenton en polvo,paprika,pimenton molido,pimenton dulce en polvo,color,aji de color,pimenton agridulce|282|14|54|13|2|10|35|68|2|E|.5|18
+Especias|comino,estrellas de anis,estrella de anis,humo liquido,cominos,oregano,canela,canela en polvo,rama de canela,canela en rama,ramas de canela,curry,curry en polvo,curcuma,nuez moscada,tomillo,romero,laurel,hoja de laurel,hojas de laurel,hojas de curry,clavo,clavos,clavo de olor,clavos de olor,azafran,hebras de azafran,colorante,colorante alimentario,anis,anis estrellado,cardamomo,garam masala,jengibre en polvo,jengibre molido,vainilla,esencia de vainilla,extracto de vainilla,vaina de vainilla,vainilla liquida,aroma de vainilla,achiote,hierbas provenzales,hierbas de provenza,hierbas,hierbas aromaticas,especias,finas hierbas,condimento,condimentos,sazonador,cinco especias,cinco especias chinas,cilantro en polvo,semillas de cilantro,semillas de comino,mejorana,ajedrea,zaatar,ras el hanout,alcaravea,anis en grano,palillo,onoto,bija,adobo,ablandador de carnes,colorante rojo,ramillete de hierbas,bouquet garni,matalauva,matalahuva,especias para tacos,especias para fajitas,especias para pinchos,sazon completo,colorante alimenticio,colorante amarillo,macis,sumac,fenogreco,esencia de almendras,esencia,comino molido,comino en polvo,semillas de mostaza,semillas de hinojo,oregano seco,semillas de anis,extracto de almendra,cebolla en polvo,adobo goya,sazon,polvo de curry,masala,agua de azahar,agua de rosas,canela molida,semillas de cardamomo,vainas de vainilla,vainilla en polvo,colorantes,aji-no-moto|280|9|55|8|2|5|25|60|1|E|.5|25
+Vino|vino,vino blanco,vino tinto,vino blanco seco,vino dulce,vino de jerez,jerez,vino oloroso,manzanilla,fino,vino de oporto,oporto,vino rosado,cava,champan,champagne,vermut,sidra,vino moscatel,moscatel,pedro ximenez,marsala,vino de cocina,vino seco,vino tinto seco,vermouth,sangria,vino pedro ximenez,vino marsala,prosecco|80|0.1|3|0|0|1.5|0|5|750|H|1|5
+Cerveza|cerveza,cervezas,cerveza negra|43|0.5|3.6|0|0|0|0|4|330|H|1|2
+Licor|brandy,conac,ron,licor,whisky,whiskey,tequila,vodka,ginebra,pisco,anis dulce,anis seco,aguardiente,kirsch,amaretto,cognac,licor de cafe,licor de naranja,cointreau,triple sec,grand marnier,orujo,cachaca,baileys,licor de anis,ron blanco,limoncello,mezcal,kahlua,ron anejo,curacao,licor 43,granadina,licor de avellanas,pacharan,licor de coco,amargo de angostura,campari,aperol|240|0|8|0|0|8|0|1|700|H|.95|16
+Refresco|refresco,coca cola,coca-cola,gaseosa,soda,agua con gas,tonica,sprite,limonada,zumo,jugo,ginger ale,nectar,agua mineral con gas,zumo de tomate,jugo de tomate,refresco de limon,zumo de uva,clamato,7up,agua tonica,zumos,fanta|40|0.1|10|0|0|10|0|8|330|H|1|1.3
+Café y té|cafe,cafe soluble,cafe expreso,cafe instantaneo,te,te verde,cafe solo,te negro,cafe molido,bolsitas de te,bolsa de te,te matcha,matcha,cafe fuerte,espresso,bolsitas de te verde,infusion,manzanilla en flor,flor de jamaica,te rojo,cafe espresso,jamaica,sobre de te|5|0.3|0.8|0|0|0|0|3|10|H|1|8
+Agua|agua,agua fria,agua tibia,agua templada,agua caliente,agua mineral,agua hirviendo,hielo,cubitos de hielo,hielo picado,cubos de hielo,hielos,agua hervida|0|0|0|0|0|0|0|2|200|-|1|0
+Nubes de azúcar|nube,nubes,malvavisco,malvaviscos,marshmallows,gominolas,nubes de azucar,bombones de malvavisco,caramelos,chucherias,lacasitos y gominolas,masmelos,marshmallow,regaliz|330|2|81|0.2|0|60|0|60|7|D|.25|7
+Hoja de plátano y otros|hoja de platano,hojas de platano,hojas de parra,hoja de maiz,hojas de maiz,hojas de elote,flor de calabaza,flores de calabaza,hojas de bijao,hojas de mazorca,chala,hojas de tamal,flores|20|1.5|3|0.3|0|0|2|10|10|V|.2|6
+Patatas fritas|patatas fritas,papas fritas,patatas fritas de bolsa,patatas paja,papas al hilo|530|6|52|34|4|0.5|4.5|500|150|D|.1|9
+Obleas de empanada|obleas de empanada,obleas de empanadilla,obleas para empanadillas,discos de empanada,tapas de empanadas,obleas de empanadillas,tapas para empanadas,obleas,tapas de empanada|300|7|47|9|3|2|2|600|22|L|.6|6
+Obleas de arroz y wonton|obleas de wonton,laminas de wonton,obleas de arroz,papel de arroz,obleas para rollitos,hojas de arroz|330|6|75|1|0.2|0.5|1.5|350|10|D|.4|11
+Chuletillas de cordero|chuletillas de cordero,chuletas de cordero,chuletillas,costillas de cordero|250|17|0|20|8.5|0|0|65|50|C|.65|18
