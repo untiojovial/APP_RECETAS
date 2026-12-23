@@ -1,3 +1,5 @@
+@font-face{font-family:Figtree;src:url(fuentes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Lilita One";src:url(fuentes/lilita-one.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{
   color-scheme:light dark;
   --fondo:light-dark(#ffffff,#1b0b0d);
@@ -302,7 +304,23 @@ textarea{width:100%;border:1.5px solid var(--linea);border-radius:12px;backgroun
 .previa>*{width:100%}
 .previa .foto{display:block;width:100%;aspect-ratio:4/3;border-radius:18px}
 .previa>.enlace{width:auto;justify-self:center}
-.foto-b label:focus-within{outline:3px solid var(--rojo);outline-offset:2px}
-.foto-b label{position:relative;cursor:pointer}
+label.btn{position:relative;cursor:pointer}
+label.btn:focus-within{outline:3px solid var(--rojo);outline-offset:2px}
 @media(max-width:860px){.forma{grid-template-columns:minmax(0,1fr)}.previa{position:static}}
 @media(max-width:520px){.fila-i{grid-template-columns:76px minmax(0,1fr) 46px;margin:0 0 14px}.fila-i input[name=n]{grid-column:1/3;grid-row:2}.fila-i .quita{grid-column:3;grid-row:1}}
+
+/* importar, exportar y ajustar foto */
+#aparte{width:min(760px,100%)}
+#encuadre{width:min(620px,100%)}
+#aparte .cierra{box-shadow:none}
+.imp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;margin-top:16px}
+.imp .foto{display:block;width:100%;aspect-ratio:4/3;border-radius:18px;margin-bottom:12px}
+.imp-n{font-size:24px}
+.imp .etq{margin-top:10px}
+.imp .fila-b{margin-top:14px}
+.imp .foto+.fila-b{margin-top:0}
+#enc-c{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:18px;margin:12px 0;touch-action:none;cursor:grab;background:var(--rosa)}
+#enc-c:active{cursor:grabbing}
+#enc-z{appearance:auto;padding:0;border:0;min-height:44px;accent-color:var(--rojo)}
+#encuadre .fila-b{margin-top:12px;align-items:center}
+@media(max-width:620px){.imp{grid-template-columns:minmax(0,1fr)}.imp .foto{aspect-ratio:16/10}}

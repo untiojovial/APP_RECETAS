@@ -13,8 +13,13 @@ No necesita instalación ni servidor: abre `index.html` en el navegador.
 - **Compra.** Suma los ingredientes del menú para las personas que seáis, ordenados por pasillo.
 - **Diario.** Lo que has comido cada día, con calorías y nutrientes, y el historial completo.
 - **Mis recetas.** Un formulario para escribir recetas propias, o para personalizar una copia de cualquiera del recetario. Calcula salud, calorías, coste y dietas mientras escribes, admite foto propia, y la receta sale después en el buscador, el menú y la compra.
+- **Exportar e importar.** Cada receta personalizada se exporta a un archivo `.md` que se lee como una receta normal y lleva dentro todos sus datos y la foto. Quien lo importe tendrá la misma receta, y puede cambiarle o ajustarle la foto antes o después de guardarla.
 
 El menú, el diario y las favoritas se guardan en el propio navegador. En la versión publicada como artefacto de Claude se guardan además en la cuenta de cada persona. Las recetas personalizadas no: se quedan siempre en el navegador donde se escriben, y si se borran los datos del navegador se pierden.
+
+## El archivo de una receta
+
+Un `.md` con una cabecera de datos (plato, cocina, raciones, minutos, nivel, sabor, air fryer, comidas del menú y dietas), una tabla de ingredientes, los pasos numerados, el truco y, al final, la foto en JPEG. Al importar se comprueba cada dato y se recalculan salud, calorías y coste, así que un archivo manipulado no puede colar nada raro. Se puede editar a mano: si cambias una cantidad, borra también su casilla de «Gramos» para que se recalcule.
 
 ## De dónde salen los datos
 
@@ -23,6 +28,7 @@ El menú, el diario y las favoritas se guardan en el propio navegador. En la ver
 | 2.130 recetas | [RecetasDeLaAbuela](https://huggingface.co/datasets/somosnlp/RecetasDeLaAbuela), publicadas en recetasgratis.net | OpenRAIL; cada ficha enlaza la receta original |
 | 33 recetas | [turecetario.es](https://turecetario.es) | CC BY-SA 4.0 |
 | 337 recetas | Escritas para esta app (`herramientas/airfryer.txt` y `herramientas/asia.txt`) | |
+| Letras | Figtree y Lilita One, en `fuentes/` | SIL Open Font License 1.1 |
 | Fotos | [WorldCuisines](https://huggingface.co/datasets/worldcuisines/food-kb) (Wikimedia Commons) y [PD12M](https://huggingface.co/datasets/Spawning/PD12M) | CC BY, CC BY-SA, CC0 y dominio público; el crédito está en cada ficha |
 
 Los textos de las recetas pertenecen a sus autores. Para uso personal no hay problema; si quieres publicar la app con fines comerciales, pide permiso o sustituye esas recetas.

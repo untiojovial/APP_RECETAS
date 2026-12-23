@@ -1,6 +1,7 @@
 'use strict';
 {
 /* ------------------------------------------------------------------ utilidades */
+const MOVIL = window.Android || null, SITIO = MOVIL ? 'este móvil' : 'este navegador'; // Android: la app que envuelve esta página
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -155,7 +156,7 @@ async function conecta() {
 }
 document.addEventListener('focusout', () => { if (G.repinta) { G.repinta = false; setTimeout(pinta, 50); } });
 function pieGuardado() {
-  $('#guardado').textContent = { cuenta: 'Tu menú, tu diario y tus favoritas se guardan en tu cuenta: los verás igual en el móvil y en el ordenador.', local: 'Tu menú, tu diario y tus favoritas se guardan solo en este navegador.', lleno: 'No queda espacio en tu cuenta: los cambios nuevos se guardan solo en este navegador.' }[G.estado];
+  $('#guardado').textContent = { cuenta: 'Tu menú, tu diario y tus favoritas se guardan en tu cuenta: los verás igual en el móvil y en el ordenador.', local: `Tu menú, tu diario y tus favoritas se guardan solo en ${SITIO}.`, lleno: 'No queda espacio en tu cuenta: los cambios nuevos se guardan solo en este navegador.' }[G.estado];
 }
 
 /* accesos cómodos */
@@ -268,13 +269,13 @@ function ficha(id, r2) {
   <div class="datos"><div><span class="num">${tiempo(r.t)}</span>en total</div><div><span class="num">${NIVEL[r.d]}</span>nivel</div><div><span class="num">${num(r.kc)}</span>kcal por ración</div><div><span class="num">${eur(r.eu)}</span>por ración, aprox.</div>${r.af ? `<div><span class="num">${[r.af[0] ? r.af[0] + ' °C' : '', r.af[1] ? r.af[1] + ' min' : ''].filter(Boolean).join(' · ') || 'Sí'}</span>air fryer</div>` : ''}</div>
   <div class="barras">${barra('Salud', r.s, 10, num(r.s, 1), 'var(--hoja)')}${barra('Sabor', r.g, 10, num(r.g, 1), 'var(--rojo)')}${barra('Facilidad', fac, 10, num(fac), 'var(--mostaza)')}${barra('Rapidez', rap, 10, num(Math.round(rap)), 'var(--mostaza)')}${barra('Precio', pre, 10, num(Math.round(pre)), 'var(--mostaza)')}</div>
   <p class="nota-p">${r.mia ? 'El sabor es la nota que le has puesto tú.' : r.v >= 3 ? `Sabor según ${num(r.v)} votos de usuarios.` : 'Sabor estimado: aún no tiene votos suficientes.'} Salud calculada con sus ingredientes.</p></div></div>
-  <div class="cuerpo"><div class="fila-b"><button class="btn" data-a="al-menu" data-id="${id}">Añadir al menú</button><button class="btn claro" data-a="comido" data-id="${id}">Me lo he comido</button><button class="btn claro" data-a="a-compra" data-id="${id}">${lee('compra', 'r_' + id) ? 'Quitar de la compra' : 'A la compra'}</button><button class="btn claro" data-a="fav" data-id="${id}" aria-pressed="${esFav(id)}">${esFav(id) ? 'Quitar de favoritas' : 'Guardar en favoritas'}</button>${r.mia ? `<button class="btn claro" data-a="editar" data-id="${id}">Editar</button><button class="btn claro" data-a="borrar-mia" data-id="${id}">Borrar</button>` : `<button class="btn claro" data-a="personalizar" data-id="${id}">Personalizar</button>`}</div>
+  <div class="cuerpo"><div class="fila-b"><button class="btn" data-a="al-menu" data-id="${id}">Añadir al menú</button><button class="btn claro" data-a="comido" data-id="${id}">Me lo he comido</button><button class="btn claro" data-a="a-compra" data-id="${id}">${lee('compra', 'r_' + id) ? 'Quitar de la compra' : 'A la compra'}</button><button class="btn claro" data-a="fav" data-id="${id}" aria-pressed="${esFav(id)}">${esFav(id) ? 'Quitar de favoritas' : 'Guardar en favoritas'}</button>${r.mia ? `<button class="btn claro" data-a="editar" data-id="${id}">Editar</button><label class="btn claro">Cambiar foto<input type="file" id="foto-mia" data-id="${id}" accept="image/*" class="oculto"></label>${r.foto ? `<button class="btn claro" data-a="ajusta-mia" data-id="${id}">Ajustar foto</button>` : ''}<button class="btn claro" data-a="exporta" data-id="${id}">Exportar</button><button class="btn claro" data-a="borrar-mia" data-id="${id}">Borrar</button>` : `<button class="btn claro" data-a="personalizar" data-id="${id}">Personalizar</button>`}</div>
   <div class="estrellas"><span>${nota}</span>${[1, 2, 3, 4, 5].map(n => `<button data-a="nota" data-id="${id}" data-n="${n}" class="${n <= mia ? 'on' : ''}" aria-label="${n} de 5"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17.1l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8Z"/></svg></button>`).join('')}</div>
   <div class="dos"><div><h3>Ingredientes</h3><div class="cuenta" style="margin-top:10px"><button data-a="rac" data-n="-1" aria-label="Menos raciones">−</button><span>${num(fR)} ${fR === 1 ? 'ración' : 'raciones'}</span><button data-a="rac" data-n="1" aria-label="Más raciones">+</button></div>
   <ul class="ing">${r.x.map((i, j) => `<li><label><input type="checkbox" ${marcados[j] ? 'checked' : ''}><span class="tacha">${esc(i[2])}</span><span class="cant">${i[1] === 'pizca' && ALI[i[3]]?.[1] !== 'E' ? 'al gusto' : cant(i[0] == null ? null : i[0] * k, i[1])}</span></label></li>`).join('')}</ul>
   <h3 style="margin-top:24px">Por ración</h3><table class="nut"><tbody>${[['Energía', num(r.kc) + ' kcal'], ['Proteínas', r.nu[0] + ' g'], ['Hidratos', r.nu[1] + ' g'], ['de ellos, azúcares', r.nu[4] + ' g'], ['Grasas', r.nu[2] + ' g'], ['de ellas, saturadas', r.nu[3] + ' g'], ['Fibra', r.nu[5] + ' g'], ['Sal', num(r.nu[6], 1) + ' g']].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>
   <div><h3>Preparación</h3>${P ? `<ol class="pasos">${P.p.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>${P.p.length ? '' : '<p class="nota-p">Sin pasos escritos.</p>'}${P.t ? `<p class="truco"><b>Truco:</b> ${esc(P.t)}</p>` : ''}` : '<p class="nota-p" style="margin-top:12px">Cargando los pasos…</p>'}
-  <p class="nota-p" style="margin-top:20px">${r.mia ? `${r.de && POR.has(r.de) ? `Personalizada a partir de «${esc(POR.get(r.de).n)}». ` : ''}Solo está guardada en este navegador. ` : P?.u ? `Receta original: <a href="${esc(P.u)}" target="_blank" rel="noopener">${esc(new URL(P.u).hostname.replace('www.', ''))}</a>. ` : P ? 'Receta escrita para esta app. ' : ''}${r.foto ? 'Foto tuya.' : c ? `Foto orientativa: ${/^https:/.test(c[1]) ? `<a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0])}</a>` : esc(c[0])}.` : 'Foto orientativa.'}</p></div></div>
+  <p class="nota-p" style="margin-top:20px">${r.mia ? `${r.de && POR.has(r.de) ? `Personalizada a partir de «${esc(POR.get(r.de).n)}». ` : ''}Solo está guardada en ${SITIO}. Con «Exportar» se la puedes pasar a otra persona. ` : P?.u ? `Receta original: <a href="${esc(P.u)}" target="_blank" rel="noopener">${esc(new URL(P.u).hostname.replace('www.', ''))}</a>. ` : P ? 'Receta escrita para esta app. ' : ''}${r.foto ? 'Foto tuya.' : c ? `Foto orientativa: ${/^https:/.test(c[1]) ? `<a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0])}</a>` : esc(c[0])}.` : 'Foto orientativa.'}</p></div></div>
   ${sim.length ? `<h3 style="margin:30px 0 12px">Del mismo estilo</h3><div class="rejilla">${sim.map(tarjeta).join('')}</div>` : ''}</div>`;
   if (!d.open) d.showModal(); d.scrollTop = mismo ? y : 0;
 }
@@ -326,7 +327,7 @@ function resumenMenu(l, dias) {
   return `<div class="resumen"><div class="bien"><span class="num">${num(media(l, x => x.r.s), 1)}</span>nota media de salud</div><div><span class="num">${num(media(l, x => x.r.g), 1)}</span>nota media de sabor</div><div><span class="num">${num(suma(l, x => x.r.kc) / con)}</span>kcal al día por persona, sin pan ni fruta</div><div><span class="num">${eur(suma(l, x => x.r.eu) / con)}</span>al día por persona</div>
   <div><span class="num">${xs('pescado')}</span>pescado por semana (ideal 3)</div><div><span class="num">${xs('legumbre')}</span>legumbre por semana (ideal 3 o 4)</div><div><span class="num">${xs('carne')}</span>carne roja y cerdo por semana (mejor 2 o menos)</div>${dias > 7 ? `<div><span class="num">${num(new Set(l.map(x => x.r.i)).size)}</span>platos distintos en ${num(con)} días</div>` : ''}</div>`;
 }
-const AJENA = 'Receta tuya que no está en este navegador', esMia = id => /^mia/.test(id || '');
+const AJENA = `Receta tuya que no está en ${SITIO}`, esMia = id => /^mia/.test(id || '');
 const hueco = (f, h, id) => { const r = POR.get(id); return !r && esMia(id) ? `<div class="hueco"><span class="foto"></span><div><small>${HN[h]}</small><b class="t">${AJENA}</b><div class="acc"><button data-a="poner" data-d="${f}" data-h="${h}">Elegir</button><button data-a="quitar" data-d="${f}" data-h="${h}">Quitar</button></div></div></div>` : r ? `<div class="hueco">${foto(r)}<div><small>${HN[h]}</small><button class="t" data-a="ver" data-id="${id}" data-r="${pref('per')}">${esc(r.n)}</button><span class="meta">${tiempo(r.t)} · ${num(r.kc)} kcal</span><div class="acc"><button data-a="otra" data-d="${f}" data-h="${h}" aria-label="Cambiar ${esc(r.n)} por otra">Otra</button><button data-a="poner" data-d="${f}" data-h="${h}" aria-label="Elegir plato para ${HN[h].toLowerCase()}">Elegir</button><button data-a="quitar" data-d="${f}" data-h="${h}" aria-label="Quitar ${esc(r.n)}">Quitar</button></div></div></div>` : `<button class="vacio" data-a="poner" data-d="${f}" data-h="${h}"><small>${HN[h]}</small>Elegir plato</button>`; };
 const visibles = p => HUECOS.filter(([h]) => pref(h) || p[h]);
 function pintaMenu() {
@@ -431,10 +432,13 @@ function pintaFavoritas() {
 
 /* ------------------------------------------------------------------ recetas personalizadas: solo en este navegador, nunca en la cuenta */
 let MIAS = {}, C = null;
+const FOTO_OK = /^data:image\/jpeg;base64,[\w+/=]+$/, nuevoId = () => 'mia' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const cargaC = () => C ? Promise.resolve() : cargaC.p ||= carga('datos/alimentos.js').then(() => carga('calculo.js')).then(() => { C = window.CALCULO; }).catch(e => { cargaC.p = null; throw e; });
+const limpia = g => { if (!g.foto) delete g.foto; if (!g.af) delete g.af; return g; };
 const claveMias = () => 'mias:' + (LS.get('quien') || 'local');
 const baja = id => { if (POR.delete(id)) R = R.filter(r => r.i !== id); VOCAB = null; };
 function alta(g) { // la ficha guardada recuerda nombres, no posiciones: así sigue valiendo si cambia el recetario
-  const r = structuredClone(g); r.mia = 1; r.v = 0; r.f = (POR.get(r.fd) || R.find(x => !x.mia)).f; if (!/^data:image\/jpeg;base64,[\w+/=]+$/.test(r.foto || '')) delete r.foto;
+  const r = structuredClone(g); r.mia = 1; r.v = 0; r.f = (POR.get(r.fd) || R.find(x => !x.mia)).f; if (!FOTO_OK.test(r.foto || '')) delete r.foto;
   for (const i of r.x) i[3] = i[5] ? ALI.findIndex(a => a[0] === i[5]) : -1;
   baja(r.i); indexa(r); R.unshift(r);
 }
@@ -443,9 +447,9 @@ const grabaMias = () => LS.set(claveMias(), MIAS);
 
 function pintaMias() {
   const l = R.filter(r => r.mia), b = Object.entries(LS.get('borradores') || {});
-  $('#v-mias').innerHTML = `<div class="cabeza"><div class="dentro"><div><h1>Mis recetas</h1><p>Las que escribes tú. Se guardan solo en este navegador: nadie más las ve.</p></div><button class="btn" data-a="nueva">Nueva receta</button></div></div><div class="dentro" style="padding-top:22px">
+  $('#v-mias').innerHTML = `<div class="cabeza"><div class="dentro"><div><h1>Mis recetas</h1><p>Las que escribes tú. Se guardan solo en ${SITIO}: nadie más las ve.</p></div><div class="fila-b"><button class="btn" data-a="nueva">Nueva receta</button><label class="btn claro">Importar receta<input type="file" id="imp-md" class="oculto" accept=".md,.markdown,.txt,text/markdown,text/plain"></label></div></div></div><div class="dentro" style="padding-top:22px">
   ${b.length ? `<div class="medias"><b>A medio escribir</b>${b.map(([k, v]) => `<span>${esc(v.n || 'Receta sin nombre')} <button class="enlace" data-a="seguir" data-k="${esc(k)}">Seguir</button><button class="enlace" data-a="descarta" data-k="${esc(k)}">Descartar</button></span>`).join('')}</div>` : ''}
-  ${l.length ? `<div class="rejilla">${l.map(tarjeta).join('')}</div>` : `<div class="nada"><h3>Aún no has escrito ninguna</h3><p>Escribe una desde cero, o abre cualquier receta y pulsa «Personalizar» para cambiarla a tu gusto. Saldrán también en el buscador y en el menú.</p><button class="btn" data-a="nueva">Escribir mi primera receta</button></div>`}</div>`;
+  ${l.length ? `<div class="rejilla">${l.map(tarjeta).join('')}</div>` : `<div class="nada"><h3>Aún no has escrito ninguna</h3><p>Escribe una desde cero, o abre cualquier receta y pulsa «Personalizar» para cambiarla a tu gusto. Si te han pasado un archivo .md, pulsa «Importar receta». Saldrán también en el buscador y en el menú.</p><button class="btn" data-a="nueva">Escribir mi primera receta</button></div>`}</div>`;
 }
 
 /* borradores: lo que se está escribiendo no se pierde al recargar */
@@ -464,10 +468,10 @@ function filasIng() {
   return F.x.map((i, j) => `<div class="fila-i"><input id="iq${j}" name="q" data-j="${j}" value="${esc(i.q)}" inputmode="decimal" autocomplete="off" placeholder="Cant." aria-label="Cantidad del ingrediente ${j + 1}"><select id="iu${j}" name="u" data-j="${j}" aria-label="Unidad del ingrediente ${j + 1}">${op(U.map(u => [u, txt(u)]), i.u)}</select><input id="in${j}" name="n" data-j="${j}" value="${esc(i.n)}" list="alims" autocomplete="off" placeholder="${['Fideos de arroz', 'Pechuga de pollo', 'Salsa de soja'][j] || 'Otro ingrediente'}" aria-label="Ingrediente ${j + 1}"><button type="button" class="quita" data-a="menos-ing" data-j="${j}" aria-label="Quitar el ingrediente ${j + 1}">✕</button></div>`).join('');
 }
 function pintaEditar() {
-  if (!C) { $('#v-editar').innerHTML = '<div class="dentro" style="padding-top:40px"><p>Abriendo el formulario…</p></div>'; carga('datos/alimentos.js').then(() => carga('calculo.js')).then(() => { C = window.CALCULO; if (vista === 'editar') pintaEditar(); }).catch(() => { $('#v-editar').innerHTML = '<div class="dentro nada" style="margin-top:30px"><h3>No se ha podido abrir el formulario</h3><p>Comprueba la conexión y vuelve a entrar.</p><a class="btn" href="#mias">Volver a mis recetas</a></div>'; }); return; }
+  if (!C) { $('#v-editar').innerHTML = '<div class="dentro" style="padding-top:40px"><p>Abriendo el formulario…</p></div>'; cargaC().then(() => { if (vista === 'editar') pintaEditar(); }).catch(() => { $('#v-editar').innerHTML = '<div class="dentro nada" style="margin-top:30px"><h3>No se ha podido abrir el formulario</h3><p>Comprueba la conexión y vuelve a entrar.</p><a class="btn" href="#mias">Volver a mis recetas</a></div>'; }); return; }
   V.edita ||= 'nueva'; F = (LS.get('borradores') || {})[V.edita] || F || (MIAS[V.edita] && POR.has(V.edita) ? aBorrador(POR.get(V.edita)) : BLANCO());
   const cas = (n, l, v) => `<div class="casillas">${l.map(([b, t]) => `<label><input type="checkbox" name="${n}" id="${n}${b}" value="${b}" ${v & b ? 'checked' : ''}>${t}</label>`).join('')}</div>`, cocinas = [...new Set(['Casera', ...R.map(r => r.k)])].sort((a, b) => a.localeCompare(b, 'es'));
-  $('#v-editar').innerHTML = `<div class="cabeza"><div class="dentro"><div><h1>${F.id ? 'Editar receta' : F.de ? 'Personalizar receta' : 'Nueva receta'}</h1><p>${F.de && POR.has(F.de) ? `A partir de «${esc(POR.get(F.de).n)}», que se queda como está. ` : ''}Se guarda solo en este navegador.</p></div></div></div>
+  $('#v-editar').innerHTML = `<div class="cabeza"><div class="dentro"><div><h1>${F.id ? 'Editar receta' : F.de ? 'Personalizar receta' : 'Nueva receta'}</h1><p>${F.de && POR.has(F.de) ? `A partir de «${esc(POR.get(F.de).n)}», que se queda como está. ` : ''}Se guarda solo en ${SITIO}.</p></div></div></div>
   <form id="fm" class="dentro forma" novalidate><datalist id="alims">${C.nombres.filter(n => n !== 'Agua').sort((a, b) => a.localeCompare(b, 'es')).map(n => `<option value="${esc(n)}">`).join('')}</datalist>
   <div class="lado-f"><section><label class="campo grande">Nombre de la receta<input id="fm-n" name="n0" value="${esc(F.n)}" maxlength="90" autocomplete="off" placeholder="Fideos de mi abuela"></label><p class="fallo" id="e-n" role="alert"></p>
   <div class="campos"><label class="campo">Tipo de plato<select id="fm-c" name="c">${op(Object.entries(PLATO), F.c)}</select></label><label class="campo">Cocina<select id="fm-k" name="k">${op(cocinas.map(k => [k, k]), F.k)}</select></label><label class="campo">Nivel<select id="fm-d" name="d">${op([[1, 'Fácil'], [2, 'Media'], [3, 'Difícil']], F.d)}</select></label><label class="campo">Raciones<input id="fm-r" name="r" type="number" inputmode="numeric" min="1" max="40" value="${esc(F.r)}"></label><label class="campo">Minutos en total<input id="fm-t" name="t" type="number" inputmode="numeric" min="1" max="2880" value="${esc(F.t)}"></label><label class="campo">Sabor, de 1 a 10<input id="fm-g" name="g" inputmode="decimal" value="${esc(F.g)}"></label></div>
@@ -475,7 +479,7 @@ function pintaEditar() {
   <section><h2>Ingredientes</h2><p class="nota-p">Deja la cantidad vacía si es al gusto. Puedes pegar una lista entera: cada línea será un ingrediente.</p><div id="ings">${filasIng()}</div><p class="fallo" id="e-x" role="alert"></p><button type="button" class="btn claro" data-a="mas-ing">Añadir ingrediente</button></section>
   <section><h2>Preparación</h2><label class="campo">Un paso por línea<textarea id="fm-p" name="p" rows="7" placeholder="Cuece los fideos 3 minutos.&#10;Saltea la verdura a fuego fuerte.&#10;Mezcla todo y sirve.">${esc(F.p)}</textarea></label><label class="campo" style="margin-top:12px">Truco o nota (opcional)<textarea id="fm-tr" name="tr" rows="2">${esc(F.tr)}</textarea></label></section>
   <section><h2>Para el menú</h2><p class="nota-p">En qué comidas puede salir cuando se crea el menú automático.</p>${cas('m', HUECOS.map(([, n, b]) => [b, n]), F.m)}<h3 style="margin-top:18px">Apta para</h3><p class="nota-p">Se marca sola según los ingredientes. Corrígela si no acierta.</p>${cas('di', DIETAS, F.di)}</section></div>
-  <aside class="previa"><div id="previa"></div><div class="fila-b foto-b"><label class="btn claro">${F.foto ? 'Cambiar foto' : 'Poner una foto mía'}<input type="file" id="fm-foto" name="foto" accept="image/*" class="oculto"></label>${F.foto ? '<button type="button" class="enlace" data-a="sin-foto">Quitar la foto</button>' : ''}</div>
+  <aside class="previa"><div id="previa"></div><div class="fila-b foto-b"><label class="btn claro">${F.foto ? 'Cambiar foto' : 'Poner una foto mía'}<input type="file" id="fm-foto" name="foto" accept="image/*" class="oculto"></label>${F.foto ? '<button type="button" class="btn claro" data-a="ajusta-foto">Ajustar</button><button type="button" class="enlace" data-a="sin-foto">Quitar la foto</button>' : ''}</div>
   <label class="campo">Calorías por ración, si las sabes<input id="fm-kc" name="kc" type="number" inputmode="numeric" min="0" max="5000" value="${esc(F.kc)}" placeholder="Se calculan solas"></label><button class="btn ancho">Guardar receta</button><button type="button" class="enlace" data-a="cancela-form">Cancelar</button></aside></form>`;
   previa();
 }
@@ -489,8 +493,12 @@ function calcula() { // del formulario a una receta como las demás
   const r = Math.round(acota(F.r, 1, 40, 2)), n = F.n.trim(), x = F.x.filter(i => i.n.trim()).map(i => {
     const q = C.numero(i.q), o = i.o, igual = o && o[1] === i.u && o[2] === i.n; let f, g;
     if (igual && (q == null ? o[0] == null : o[0])) { f = o[3]; g = q == null ? o[4] : o[4] * q / o[0]; } else ({ f, g } = C.gramos(q, i.u, i.n)); return [q == null ? null : Math.round(q * 100) / 100, i.u, i.n.trim(), f, Math.round(g), f >= 0 ? ALI[f][0] : '']; });
-  const pasos = F.p.split('\n').map(s => s.replace(/^\s*(\d+[.)-]|[-•*])\s*/, '').trim()).filter(Boolean), N = C.nutricion(x, r, F.af ? n : n + ' ' + pasos.join(' ')), t = N.t, kc = F.kc ? acota(F.kc, 0, 5000, 0) : Math.round(t.kcal);
-  return { n, c: F.c, k: F.k, gr: C.grupo(x, r, n, F.c), r, t: Math.round(acota(F.t, 1, 2880, 30)), d: F.d, kc, ...(F.kc ? { kcm: 1 } : {}), eu: Math.round(N.eur * 100) / 100, s: C.salud(N, F.c), g: Math.round(acota(F.g, 1, 10, 7) * 10) / 10, m: F.m, di: F.di, dt: F.dt, ni: C.nBasicos(x), x, nu: [t.p, t.hc, t.g, t.sat, t.az, t.fib].map(Math.round).concat(Math.round(t.na * .025) / 10), p: pasos, tr: F.tr.trim(), af: F.af ? [Math.round(acota(F.at, 0, 250, 0)), Math.round(acota(F.am, 0, 240, 0))] : null, al: t.alc ? 1 : 0, foto: F.foto, de: F.de };
+  const p = F.p.split('\n').map(s => s.replace(/^\s*(\d+[.)-]|[-•*])\s*/, '').trim()).filter(Boolean);
+  return compone({ n, c: F.c, k: F.k, r, t: Math.round(acota(F.t, 1, 2880, 30)), d: F.d, g: Math.round(acota(F.g, 1, 10, 7) * 10) / 10, m: F.m, di: F.di, dt: F.dt, ...(F.kc ? { kcm: 1, kc: Math.round(acota(F.kc, 0, 5000, 0)) } : {}), p, tr: F.tr.trim(), af: F.af ? [Math.round(acota(F.at, 0, 250, 0)), Math.round(acota(F.am, 0, 240, 0))] : null, foto: F.foto, de: F.de }, x);
+}
+function compone(b, x) { // lo que escribe la persona más lo que se calcula: igual al guardar que al importar
+  const N = C.nutricion(x, b.r, b.af ? b.n : b.n + ' ' + b.p.join(' ')), t = N.t;
+  return { ...b, kc: b.kcm ? b.kc : Math.round(t.kcal), gr: C.grupo(x, b.r, b.n, b.c), eu: Math.round(N.eur * 100) / 100, s: C.salud(N, b.c), ni: C.nBasicos(x), x, nu: [t.p, t.hc, t.g, t.sat, t.az, t.fib].map(Math.round).concat(Math.round(t.na * .025) / 10), al: t.alc ? 1 : 0 };
 }
 function fotoParecida(r) { // si no hay foto propia, la de la receta del recetario que más se parece
   if (r.de && POR.has(r.de)) return r.de; const A = analiza(r.n).si, ing = r.x.slice(0, 4).map(i => i[5]).filter(Boolean); let m = [-1, null];
@@ -503,24 +511,18 @@ function previa() {
   $('#previa').innerHTML = `${foto(fo)}<p class="nota-p" style="margin:6px 0 10px">${F.foto ? 'Tu foto.' : 'Foto orientativa, elegida por el nombre.'}</p><h3>${esc(r.n || 'Tu receta')}</h3>${r.x.length ? `<div class="barras">${barra('Salud', r.s, 10, num(r.s, 1), 'var(--hoja)')}${barra('Sabor', r.g, 10, num(r.g, 1), 'var(--rojo)')}</div><p><b>${num(r.kc)} kcal</b> y <b>${eur(r.eu)}</b> por ración, aproximado.</p>` : '<p class="nota-p">Escribe los ingredientes y aquí verás la salud, las calorías y el coste.</p>'}${no.length ? `<p class="nota-p">No reconozco ${esc(no.slice(0, 4).map(s => `«${s}»`).join(', '))}: no cuenta en la salud ni en las calorías.</p>` : ''}`;
 }
 function cambiaForm(t, fin) {
-  if (t.name === 'foto') { if (fin && t.files[0]) ponFoto(t.files[0]); return; }
+  if (t.name === 'foto') { if (fin && t.files[0]) eligeFoto(t.files[0], fotoForm).then(() => { t.value = ''; }); return; }
   const c0 = F.c; leeForm(); if (t.name === 'di') F.dt = 1; if (t.name === 'm') F.mt = 1; if (t.name === 'c' && c0 !== F.c && !F.mt) { F.m = MOMENTO[F.c]; for (const [, , b] of HUECOS) $('#m' + b).checked = !!(F.m & b); }
   if (t.name === 'af') $('#con-af').hidden = !F.af; if (F.n.trim()) $('#e-n').textContent = ''; if (F.x.some(i => i.n.trim())) $('#e-x').textContent = '';
   clearTimeout(tForm); tForm = setTimeout(() => { if (!F || vista !== 'editar') return; guardaBorr(); previa(); }, fin ? 0 : 250);
-}
-async function ponFoto(file) {
-  const u = URL.createObjectURL(file); try {
-    const im = new Image(); im.src = u; await im.decode(); const c = document.createElement('canvas'); c.width = 640; c.height = 480; const k = Math.max(640 / im.naturalWidth, 480 / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k, x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 640, 480); x.drawImage(im, (640 - w) / 2, (480 - h) / 2, w, h);
-    leeForm(); F.foto = c.toDataURL('image/jpeg', .72); guardaBorr(); const y = scrollY; pintaEditar(); scrollTo(0, y); $('#fm-foto').focus({ preventScroll: true });
-  } catch { aviso('No se ha podido leer esa foto. Prueba con una en JPG o PNG.'); } URL.revokeObjectURL(u);
 }
 const pintaIngs = foco => { $('#ings').innerHTML = filasIng(); if (foco) $('#' + foco)?.focus(); guardaBorr(); previa(); };
 function guardaMia() {
   leeForm(); const r = calcula(); $('#e-n').textContent = r.n ? '' : 'Ponle un nombre a la receta.'; $('#e-x').textContent = r.x.length ? '' : 'Escribe al menos un ingrediente.';
   if (!r.n) return $('#fm-n').focus(); if (!r.x.length) return $('#in0')?.focus();
-  const id = F.id || 'mia' + Date.now().toString(36), antes = MIAS[id]; r.i = id; r.fd = fotoParecida(r); if (!r.foto) delete r.foto; if (!r.af) delete r.af; MIAS[id] = r;
-  if (!grabaMias()) { if (antes) MIAS[id] = antes; else delete MIAS[id]; return aviso(r.foto ? 'No cabe en este navegador. Prueba a quitar la foto.' : 'Este navegador no deja guardar datos, así que la receta no se ha guardado.'); }
-  clearTimeout(tForm); alta(r); quitaBorr(V.edita); F = null; V.edita = ''; V.q = ''; recuerda(); location.hash = 'mias'; setTimeout(() => aviso('Receta guardada en este navegador'), 120);
+  const id = F.id || nuevoId(), antes = MIAS[id]; r.i = id; r.fd = fotoParecida(r); limpia(r); MIAS[id] = r;
+  if (!grabaMias()) { if (antes) MIAS[id] = antes; else delete MIAS[id]; return aviso(r.foto ? `No cabe en ${SITIO}. Prueba a quitar la foto.` : 'No se han podido guardar los datos, así que la receta no se ha guardado.'); }
+  clearTimeout(tForm); alta(r); quitaBorr(V.edita); F = null; V.edita = ''; V.q = ''; recuerda(); location.hash = 'mias'; setTimeout(() => aviso(`Receta guardada en ${SITIO}`), 120);
 }
 const ACC_MIAS = {
   nueva: () => abreForm('nueva', BLANCO), editar: b => abreForm(b.dataset.id, () => aBorrador(POR.get(b.dataset.id))),
@@ -539,6 +541,92 @@ document.addEventListener('paste', e => { // una lista pegada se reparte en fila
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest?.('#ings') && e.target.tagName === 'INPUT') { e.preventDefault(); if (+e.target.dataset.j === F.x.length - 1) ACC_MIAS['mas-ing'](); else $('#iq' + (+e.target.dataset.j + 1)).focus(); } });
 
+/* ------------------------------------------------------------------ foto: elegir, encuadrar y girar */
+let ENC = null;
+async function encuadra(src, cb) {
+  const im = new Image(); im.src = src; await im.decode(); const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), b = document.createElement('canvas'); b.width = Math.max(1, im.naturalWidth * k); b.height = Math.max(1, im.naturalHeight * k);
+  const x = b.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, b.width, b.height); x.drawImage(im, 0, 0, b.width, b.height); ENC = { b, cb, z: 1, g: 0, x: 0, y: 0, dedos: new Map() };
+  $('#encuadre').innerHTML = `<div class="panel"><h2>Ajustar foto</h2><p class="nota-p">Arrástrala para moverla.</p><canvas id="enc-c" width="640" height="480" tabindex="0" role="img" aria-label="Encuadre de la foto. Se mueve con las flechas."></canvas><label class="campo">Acercar<input type="range" id="enc-z" min="1" max="4" step="0.01" value="1"></label><div class="fila-b"><button class="btn" data-a="usa-foto">Usar foto</button><button class="btn claro" data-a="gira-foto">Girar</button><button class="enlace" data-a="cerrar">Cancelar</button></div></div>`;
+  $('#encuadre').showModal(); encDibuja();
+}
+function encDibuja() {
+  const e = ENC, w = e.b.width, h = e.b.height, par = e.g % 2, W = par ? h : w, H = par ? w : h, k = Math.max(640 / W, 480 / H) * e.z, lx = Math.max(0, (W * k - 640) / 2), ly = Math.max(0, (H * k - 480) / 2), x = $('#enc-c').getContext('2d');
+  e.x = Math.max(-lx, Math.min(lx, e.x)); e.y = Math.max(-ly, Math.min(ly, e.y)); x.setTransform(1, 0, 0, 1, 0, 0); x.translate(320 + e.x, 240 + e.y); x.rotate(e.g * Math.PI / 2); x.drawImage(e.b, -w * k / 2, -h * k / 2, w * k, h * k);
+}
+const encZoom = z => { const a = ENC.z; ENC.z = Math.max(1, Math.min(4, z)); ENC.x *= ENC.z / a; ENC.y *= ENC.z / a; $('#enc-z').value = ENC.z; encDibuja(); };
+{ const D = $('#encuadre'), sep = () => { const [a, b] = [...ENC.dedos.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; };
+  D.addEventListener('pointerdown', e => { if (e.target.id !== 'enc-c') return; e.target.setPointerCapture(e.pointerId); ENC.dedos.set(e.pointerId, [e.clientX, e.clientY]); });
+  D.addEventListener('pointermove', e => { const d = ENC?.dedos, a = d?.get(e.pointerId); if (!a) return; const s = d.size === 2 ? sep() : 0, f = 640 / $('#enc-c').clientWidth / d.size; d.set(e.pointerId, [e.clientX, e.clientY]); ENC.x += (e.clientX - a[0]) * f; ENC.y += (e.clientY - a[1]) * f; if (s) encZoom(ENC.z * sep() / s); else encDibuja(); });
+  for (const t of ['pointerup', 'pointercancel']) D.addEventListener(t, e => ENC?.dedos.delete(e.pointerId));
+  D.addEventListener('keydown', e => { const m = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key]; if (m && e.target.id === 'enc-c') { e.preventDefault(); ENC.x += m[0]; ENC.y += m[1]; encDibuja(); } });
+  D.addEventListener('close', () => { ENC = null; D.innerHTML = ''; document.body.append(AV); }); }
+async function eligeFoto(file, cb) { const u = URL.createObjectURL(file); try { await encuadra(u, cb); } catch { aviso('No se ha podido leer esa foto. Prueba con una en JPG o PNG.'); } URL.revokeObjectURL(u); }
+const fotoForm = f => { leeForm(); F.foto = f; guardaBorr(); const y = scrollY; pintaEditar(); scrollTo(0, y); $('#fm-foto').focus({ preventScroll: true }); };
+function fotoMia(id, f) { const a = MIAS[id]; if (!a) return; MIAS[id] = { ...a, foto: f }; if (!grabaMias()) { MIAS[id] = a; return aviso(`No queda sitio en ${SITIO} para esa foto.`); } alta(MIAS[id]); pinta(); aviso('Foto cambiada'); }
+
+/* ------------------------------------------------------------------ exportar e importar: un .md que se lee como una receta y la guarda entera */
+const celda = s => String(s).replace(/[\\|]/g, '\\$&'), cifra = v => v == null ? '' : String(v).replace('.', ',');
+function aMd(r) {
+  const cab = { app: 'quecomemos', formato: 1, id: r.i, plato: r.c, cocina: r.k, raciones: r.r, minutos: r.t, nivel: NIVEL[r.d], sabor: cifra(r.g), air_fryer: r.af ? `${r.af[0]} °C, ${r.af[1]} min` : 'no', menu: HUECOS.filter(h => r.m & h[2]).map(h => h[1]).join(', '), apta: DIETAS.filter(d => r.di & d[0]).map(d => d[1]).join(', '), apta_corregida: r.dt ? 'sí' : 'no', calorias: r.kcm ? r.kc : 'calculadas', basada_en: r.de || '', foto_de: r.fd || '' };
+  return ['---', ...Object.entries(cab).map(([k, v]) => `${k}: ${v}`.trim()), '---', '', '# ' + r.n, '', ...(r.foto ? ['![Foto de la receta][foto]', ''] : []), '## Ingredientes', '', '| Cantidad | Unidad | Ingrediente | Gramos | Cuenta como |', '|---|---|---|---|---|', ...r.x.map(i => `| ${cifra(i[0])} | ${i[1]} | ${celda(i[2])} | ${i[4]} | ${i[5] || '—'} |`), '', '## Preparación', '', ...r.p.map((s, i) => `${i + 1}. ${s}`), '',
+    ...(r.tr ? ['## Truco', '', ...r.tr.split('\n').map(s => '> ' + s), ''] : []), ...(r.foto ? ['[foto]: ' + r.foto, ''] : [])].join('\n');
+}
+function leeMd(txt) { // el archivo puede venir de cualquiera: cada dato se comprueba y las notas se vuelven a calcular
+  const mal = m => { throw Object.assign(new Error(m), { receta: 1 }); }, L = txt.replace(/^\uFEFF/, '').split(/\r\n?|\n/), a = L.findIndex(l => l.trim() === '---'), z = L.findIndex((l, i) => i > a && l.trim() === '---'), h = new Map(), x = [], p = [], tr = []; let sec = '', n = '', foto = '', m;
+  if (a >= 0 && z > a) for (const l of L.slice(a + 1, z)) if ((m = l.match(/^(\w+):\s*(.*?)\s*$/))) h.set(m[1], m[2]);
+  const H = k => h.get(k) || '', bits = (k, l) => { const v = H(k).split(',').map(s => norm(s.trim())); return l.reduce((s, [b, t]) => s | (v.includes(norm(t)) ? b : 0), 0); }, delRecetario = id => POR.has(id) && !POR.get(id).mia ? id : '';
+  if (H('app') !== 'quecomemos') mal('Ese archivo no es una receta exportada desde ¿Qué comemos?'); if (+H('formato') > 1) mal('Esa receta viene de una versión más nueva de la app. Actualiza la tuya y vuelve a probar.');
+  for (const l of L.slice(z + 1)) {
+    if (/^\[foto\]:/.test(l)) foto = l.slice(7).trim(); else if (!n && /^# /.test(l)) n = l.slice(2).trim().slice(0, 90); else if ((m = l.match(/^## (.*)$/))) sec = norm(m[1].trim());
+    else if (sec === 'ingredientes' && /^\s*\|/.test(l) && !/^[\s|:-]+$/.test(l)) {
+      const c = ((l.trim().slice(1) + '|').match(/(?:\\.|[^\\|])*\|/g) || []).map(s => s.slice(0, -1).trim().replace(/\\(.)/g, '$1')); if (!c[2] || norm(c[0]) === 'cantidad') continue;
+      const q = C.numero(c[0]), u = /^[a-záéíóúñü ]{1,24}$/i.test(c[1]) ? c[1] : ''; let g = C.numero(c[3]), f = c[4] === '—' ? -1 : ALI.findIndex(o => o[0] === c[4]); if (g == null || (f < 0 && c[4] !== '—')) ({ g, f } = C.gramos(q, u, c[2]));
+      x.push([q == null ? null : Math.round(Math.min(q, 1e5) * 100) / 100, u, c[2], f, Math.round(Math.min(g, 1e6)), f >= 0 ? ALI[f][0] : '']);
+    } else if (sec === 'preparacion') { if ((m = l.match(/^\s*\d+\.\s+(.*?)\s*$/))) p.push(m[1]); else if (l.trim() && p.length) p[p.length - 1] += ' ' + l.trim(); } else if (sec === 'truco' && l.startsWith('>')) tr.push(l.replace(/^> ?/, ''));
+  }
+  if (!n || !x.length) mal('A esa receta le falta el nombre o los ingredientes.');
+  const af = H('air_fryer').match(/^(\d+)\D+(\d+)/), g = compone({ n, c: Object.hasOwn(PLATO, H('plato')) ? H('plato') : 'principal', k: R.some(r => r.k === H('cocina')) ? H('cocina') : 'Casera', r: Math.round(acota(H('raciones'), 1, 40, 2)), t: Math.round(acota(H('minutos'), 1, 2880, 30)), d: Math.max(1, NIVEL.indexOf(H('nivel'))), g: Math.round(acota(H('sabor'), 1, 10, 7) * 10) / 10,
+    af: af ? [Math.min(250, +af[1]), Math.min(240, +af[2])] : null, m: bits('menu', HUECOS.map(o => [o[2], o[1]])), di: bits('apta', DIETAS), dt: norm(H('apta_corregida')) === 'si' ? 1 : 0, ...(/^\d+$/.test(H('calorias')) ? { kcm: 1, kc: acota(H('calorias'), 0, 5000, 0) } : {}), p, tr: tr.join('\n').trim(), foto: FOTO_OK.test(foto) ? foto : '', de: delRecetario(H('basada_en')) }, x);
+  g.i = /^mia[a-z0-9]{4,16}$/.test(H('id')) ? H('id') : nuevoId(); g.fd = delRecetario(H('foto_de')) || fotoParecida(g); return limpia(g);
+}
+
+let IMP = null, EXP = null;
+const aparte = html => { const d = $('#aparte'); d.innerHTML = `<button class="cierra" data-a="cerrar" aria-label="Cerrar">✕</button><div class="panel">${html}</div>`; if (!d.open) d.showModal(); };
+async function importa(txt) {
+  try { await cargaC(); IMP = leeMd(txt); } catch (e) { return aviso(e.receta ? e.message : 'No se ha podido leer ese archivo.'); }
+  if (IMP.foto) try { const im = new Image(); im.src = IMP.foto; await im.decode(); } catch { delete IMP.foto; } pintaImporta();
+}
+function pintaImporta() {
+  const r = IMP, ya = MIAS[r.i], igual = ya && aMd(ya) === aMd(r), et = [r.k === 'Casera' ? 'Cocina casera' : r.k, NIVEL[r.d], tiempo(r.t), `${r.r} ${r.r === 1 ? 'ración' : 'raciones'}`, r.af ? 'Air fryer' : ''].filter(Boolean);
+  aparte(`<h2>Importar receta</h2><div class="imp"><div>${foto({ n: r.n, foto: r.foto, f: POR.get(r.fd).f })}<div class="fila-b"><label class="btn claro">Cambiar foto<input type="file" id="imp-foto" accept="image/*" class="oculto"></label>${r.foto ? '<button class="btn claro" data-a="ajusta-imp">Ajustar</button>' : ''}</div></div>
+  <div><h3 class="imp-n">${esc(r.n)}</h3><div class="etq">${et.map(e => `<span>${esc(e)}</span>`).join('')}</div><div class="barras">${barra('Salud', r.s, 10, num(r.s, 1), 'var(--hoja)')}${barra('Sabor', r.g, 10, num(r.g, 1), 'var(--rojo)')}</div><p><b>${num(r.kc)} kcal</b> y <b>${eur(r.eu)}</b> por ración. ${r.x.length} ${r.x.length === 1 ? 'ingrediente' : 'ingredientes'} y ${r.p.length} ${r.p.length === 1 ? 'paso' : 'pasos'}.</p>
+  ${igual ? '<p class="nota-p">Ya la tienes guardada, exactamente igual.</p>' : ya ? '<p class="nota-p">Ya tienes esta receta, pero con cambios.</p>' : ''}<div class="fila-b">${igual ? `<button class="btn" data-a="abre-imp">Ver receta</button>` : ya ? '<button class="btn" data-a="guarda-imp">Sustituir la mía</button><button class="btn claro" data-a="guarda-imp" data-otra="1">Guardar como otra</button>' : '<button class="btn" data-a="guarda-imp">Guardar receta</button>'}${igual ? '' : '<button class="btn claro" data-a="edita-imp">Cambiar algo antes</button>'}</div></div></div>`);
+}
+const NOMBRE = n => (norm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'receta') + '.md';
+const DESCARGA = window.claude?.use ? Promise.resolve(claude.use('downloads')).catch(() => null) : null;
+async function exporta(id) {
+  const g = MIAS[id]; if (!g) return; EXP = { nom: NOMBRE(g.n), txt: aMd(g) };
+  if (MOVIL) return aparte(`<h2>Exportar receta</h2><p>Se crea el archivo <b>${esc(EXP.nom)}</b> con todo: ingredientes, pasos, notas${g.foto ? ' y tu foto' : ''}. Quien lo abra con esta app tendrá la misma receta.</p><div class="fila-b" style="margin-top:18px"><button class="btn" data-a="comparte-exp">Enviar a alguien</button><button class="btn claro" data-a="guarda-exp">Guardar en el móvil</button></div>`);
+  if (!DESCARGA) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([EXP.txt], { type: 'text/markdown' })); a.download = EXP.nom; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return aviso('Receta exportada: ' + EXP.nom); }
+  const no = 'Aquí no se pueden guardar archivos. Abre la página en el navegador del ordenador o usa la app de Android.', d = await DESCARGA; if (!d?.save) return aviso(no);
+  try { await d.save({ filename: EXP.nom, data: EXP.txt }); aviso('Receta exportada'); } catch (e) { if (e?.code !== 'declined') aviso(['host_unavailable', 'unavailable', 'not_granted', 'capability_disabled', 'capability_removed'].includes(e?.code) ? no : 'No se ha podido exportar. Espera un momento y prueba otra vez.'); }
+}
+Object.assign(ACC_MIAS, {
+  exporta: b => exporta(b.dataset.id), 'comparte-exp': () => { MOVIL.comparte(EXP.nom, EXP.txt); $('#aparte').close(); }, 'guarda-exp': () => { MOVIL.guarda(EXP.nom, EXP.txt); $('#aparte').close(); },
+  'ajusta-foto': () => encuadra(F.foto, fotoForm), 'ajusta-imp': () => encuadra(IMP.foto, f => { IMP.foto = f; pintaImporta(); }), 'ajusta-mia': b => encuadra(MIAS[b.dataset.id].foto, f => fotoMia(b.dataset.id, f)),
+  'gira-foto': () => { ENC.g = (ENC.g + 1) % 4; ENC.x = ENC.y = 0; encDibuja(); }, 'usa-foto': () => { const f = $('#enc-c').toDataURL('image/jpeg', .75), cb = ENC.cb; $('#encuadre').close(); cb(f); },
+  'abre-imp': () => { const id = IMP.i; $('#aparte').close(); ver(id); }, 'edita-imp': () => { const g = IMP, k = 'imp-' + g.i; $('#aparte').close(); quitaBorr(k); abreForm(k, () => ({ ...aBorrador({ ...g, mia: 1 }), id: MIAS[g.i] ? '' : g.i })); guardaBorr(); },
+  'guarda-imp': b => { const g = b.dataset.otra ? { ...IMP, i: nuevoId() } : IMP, a = MIAS[g.i]; MIAS[g.i] = g; if (!grabaMias()) { if (a) MIAS[g.i] = a; else delete MIAS[g.i]; return aviso(`No queda sitio en ${SITIO}.`); } alta(g); $('#aparte').close(); if (location.hash === '#mias') pinta(); else location.hash = 'mias'; setTimeout(() => aviso('Receta importada'), 120); }
+});
+document.addEventListener('change', async e => {
+  const t = e.target, f = t.type === 'file' && t.files[0]; if (!f || t.closest('#fm')) return; const id = t.dataset.id;
+  if (t.id === 'imp-md') { t.value = ''; if (f.size > 4e6) return aviso('Ese archivo es demasiado grande para ser una receta.'); importa(await f.text()); }
+  if (t.id === 'imp-foto') { await eligeFoto(f, d => { IMP.foto = d; pintaImporta(); }); t.value = ''; } if (t.id === 'foto-mia') { await eligeFoto(f, d => fotoMia(id, d)); t.value = ''; }
+});
+/* lo que usa la app de Android: el botón atrás y las recetas que llegan de fuera */
+window.atras = () => { const d = $$('dialog[open]').pop(); if (!d || d.id === 'ficha') return false; d.close(); return true; };
+window.recibe = () => { const t = R.length && MOVIL?.pendiente(); if (t) importa(t); };
+
 /* ------------------------------------------------------------------ navegación */
 const ICO = { recetas: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.500zM20 5.500c0-.8-.7-1.500-1.500-1.500H13v16h5.500a1.500 1.500 0 0 0 1.500-1.500z"/>', menu: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>', compra: '<path d="M4 9h16l-1.600 9.500a1.500 1.500 0 0 1-1.500 1.300H7.100a1.500 1.500 0 0 1-1.500-1.300zM8.500 9 11 4M15.500 9 13 4"/>', diario: '<path d="M7 3v7a2.500 2.500 0 0 0 5 0V3M9.500 12.500V21M17 21v-7M17 14c-2 0-2.500-2-2.500-5.500S15.500 3 17 3z"/>', mias: '<path d="M5 19.500 6 15.500 15.800 5.700a1.900 1.900 0 0 1 2.700 0l.8.8a1.900 1.900 0 0 1 0 2.700L9.500 19zM14 7.500l3.500 3.500"/>', favoritas: '<path d="M12 20S4 15.300 4 9.500A4.400 4.400 0 0 1 12 7a4.400 4.400 0 0 1 8 2.500C20 15.300 12 20 12 20Z"/>' };
 const VISTAS = { recetas: pintaRecetas, menu: pintaMenu, compra: pintaCompra, diario: pintaDiario, favoritas: pintaFavoritas, mias: pintaMias, editar: pintaEditar };
@@ -556,7 +644,8 @@ function cambia(v) {
 }
 const ver = (id, r) => { if (fId === id && $('#ficha').open) return; if (!location.hash.startsWith('#receta-')) volver = '#' + vista; ruta.r = r; if (location.hash === '#receta-' + id) ficha(id, r); else location.hash = 'receta-' + id; };
 $('#ficha').addEventListener('close', () => { fId = null; if (location.hash.startsWith('#receta-')) { try { history.replaceState(null, '', volver || '#recetas'); } catch { location.hash = volver || '#recetas'; } } document.body.append(AV); });
-for (const d of $$('dialog')) d.addEventListener('click', e => { if (e.target === d) d.close(); });
+$('#aparte').addEventListener('close', () => { document.body.append(AV); $('#aparte').innerHTML = ''; });
+for (const d of $$('dialog:not(#encuadre)')) d.addEventListener('click', e => { if (e.target === d) d.close(); });
 
 /* ------------------------------------------------------------------ acciones */
 const ACC = {
@@ -580,7 +669,7 @@ const ACC = {
   'ir-compra': () => { V.compra = V.modo === 'semana' && iso(lunes(V.ref)) === iso(lunes(hoy())) ? 'semana' : 'menu'; location.hash = 'compra'; },
   elegida: b => { $('#elegir').close(); elige.cb(b.dataset.id); },
   per: b => { pon('pref', { per: Math.max(1, Math.min(12, +pref('per') + +b.dataset.n)) }); pintaCompra(); }, xq: b => { pon('compra', { [b.dataset.k]: 0 }); pintaCompra(); },
-  copiar: async () => { const { G2, fs } = listaCompra(), s = sello(fs), t = [`Compra del ${corto(fecha(fs[0]))} al ${corto(fecha(fs.at(-1)))}`, ...PASILLOS.filter(([p]) => G2[p]).map(([p, n]) => `\n${n}\n` + G2[p].filter(i => !lee(tic(fs), i.k + '_' + s)).map(i => `- ${i.n}${i.c ? ': ' + i.c : ''}`).join('\n')), ...Object.entries(G.docs.compra || {}).filter(([k, v]) => k.startsWith('x_') && v && !v.ok).map(([, v]) => '- ' + v.t)].join('\n'); try { await navigator.clipboard.writeText(t); aviso('Lista copiada: pégala donde quieras'); } catch { aviso('El navegador no ha dejado copiar'); } },
+  copiar: async () => { const { G2, fs } = listaCompra(), s = sello(fs), t = [`Compra del ${corto(fecha(fs[0]))} al ${corto(fecha(fs.at(-1)))}`, ...PASILLOS.filter(([p]) => G2[p]).map(([p, n]) => `\n${n}\n` + G2[p].filter(i => !lee(tic(fs), i.k + '_' + s)).map(i => `- ${i.n}${i.c ? ': ' + i.c : ''}`).join('\n')), ...Object.entries(G.docs.compra || {}).filter(([k, v]) => k.startsWith('x_') && v && !v.ok).map(([, v]) => '- ' + v.t)].join('\n'); try { if (MOVIL) MOVIL.copia(t); else await navigator.clipboard.writeText(t); aviso('Lista copiada: pégala donde quieras'); } catch { aviso('El navegador no ha dejado copiar'); } },
   'dia-m': b => { const n = +b.dataset.n; V.dia = n ? mas(V.dia, n) : hoy(); if (V.dia > hoy()) V.dia = hoy(); pintaDiario(); recuerda(); }, 'dia-v': b => { V.dia = fecha(b.dataset.d); pintaDiario(); recuerda(); },
   hecho: b => apunta(iso(V.dia), { h: b.dataset.h, i: b.dataset.id, q: 1 }), dq: b => { const f = iso(V.dia), a = diario(f); ponDiario(f, a.filter((_, j) => j !== +b.dataset.j)); pintaDiario(); aviso('Quitado del diario', () => { ponDiario(f, a); pinta(); }); },
   racd: b => { const f = iso(V.dia); ponDiario(f, diario(f).map((e, j) => j === +b.dataset.j ? { ...e, q: (e.q || 1) >= 3 ? .5 : (e.q || 1) + .5 } : e)); pintaDiario(); },
@@ -591,6 +680,7 @@ $('#mas').onclick = () => { V.n += 36; pintaLista(); }; $('#limpiar').onclick = 
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.closest('#fm')) return cambiaForm(t);
+  if (t.id === 'enc-z') return encZoom(+t.value);
   if (t.id === 'q') { V.q = t.value; V.n = 24; clearTimeout(ACC.t); ACC.t = setTimeout(pintaLista, 160); }
   if (t.id === 'eq') { clearTimeout(ACC.t); ACC.t = setTimeout(() => pintaElegir(t.value), 160); }
 });
@@ -615,6 +705,6 @@ addEventListener('hashchange', ruta);
 
 /* ------------------------------------------------------------------ arranque */
 abreLocal(); pieGuardado();
-carga('datos/recetas.js').then(() => { prepara(); cargaMias(); ruta(); conecta(); return carga('datos/pasos.js'); }).then(() => { PASOS = window.PASOS; CRED = window.CREDITOS; if (fId) ficha(fId); })
+carga('datos/recetas.js').then(() => { prepara(); cargaMias(); ruta(); conecta(); window.recibe(); return carga('datos/pasos.js'); }).then(() => { PASOS = window.PASOS; CRED = window.CREDITOS; if (fId) ficha(fId); })
   .catch(() => { if (!R.length) $('#cuantas').textContent = 'No se han podido cargar las recetas. Comprueba la conexión y vuelve a abrir la página.'; });
 }
