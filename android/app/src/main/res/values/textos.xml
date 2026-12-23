@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">¿Qué comemos?</string>
+    <string name="importar">Importar receta</string>
+    <string name="enviar">Enviar receta</string>
+    <string name="guardada">Receta guardada</string>
+    <string name="no_guardada">No se ha podido guardar el archivo</string>
+    <string name="no_leida">No se ha podido leer ese archivo</string>
+    <string name="sin_app">No hay ninguna app para abrirlo</string>
+    <string name="webview_antiguo">Actualiza «Android System WebView» en Google Play para ver bien la app</string>
+</resources>

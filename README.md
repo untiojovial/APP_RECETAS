@@ -2,7 +2,7 @@
 
 App web con **2.500 recetas en español** (2.200 variadas y 300 de air fryer), cada una con foto orientativa, nota de salud y nota de sabor, más planificador de menús, lista de la compra y diario de comidas.
 
-No necesita instalación ni servidor: abre `index.html` en el navegador.
+No necesita instalación ni servidor: abre `index.html` en el navegador. También es una app de Android (carpeta `android/`).
 
 ## Qué hace
 
@@ -20,6 +20,29 @@ El menú, el diario y las favoritas se guardan en el propio navegador. En la ver
 ## El archivo de una receta
 
 Un `.md` con una cabecera de datos (plato, cocina, raciones, minutos, nivel, sabor, air fryer, comidas del menú y dietas), una tabla de ingredientes, los pasos numerados, el truco y, al final, la foto en JPEG. Al importar se comprueba cada dato y se recalculan salud, calorías y coste, así que un archivo manipulado no puede colar nada raro. Se puede editar a mano: si cambias una cantidad, borra también su casilla de «Gramos» para que se recalcule.
+
+## App de Android
+
+Es la misma web metida en una app, con todo dentro: funciona sin conexión y no pide ningún permiso, ni siquiera el de internet. Añade lo que un navegador no puede hacer: enviar una receta por WhatsApp, correo, etc., guardarla en el móvil, y abrir o recibir un `.md` directamente con la app.
+
+Lo más fácil es abrir la carpeta `android` con Android Studio, que instala lo que falte. Desde la terminal hacen falta Java 17 o posterior y el SDK de Android 36, con `ANDROID_HOME` apuntando a su carpeta:
+
+```
+cd android
+./gradlew assembleRelease
+```
+
+El resultado queda en `android/app/build/outputs/apk/release/app-release.apk`. Funciona desde Android 8.
+
+**La firma.** Android solo actualiza una app si la versión nueva lleva la misma firma; si no, hay que desinstalar la anterior y se pierden las recetas propias. Para firmar con tu clave crea `android/firma.properties` (no se sube al repositorio):
+
+```
+archivo=/ruta/que-comemos.p12
+clave=la-contraseña
+alias=quecomemos
+```
+
+Sin ese archivo se firma con la clave de depuración de tu ordenador, que sirve para probar. Al sacar una versión nueva, sube `versionCode` en `android/app/build.gradle.kts`.
 
 ## De dónde salen los datos
 

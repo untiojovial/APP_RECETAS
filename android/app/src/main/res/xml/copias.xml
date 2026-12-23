@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Las recetas propias no se suben a ninguna copia en la nube; al cambiar de móvil por cable sí pasan. -->
+<data-extraction-rules>
+    <cloud-backup><exclude domain="root" /></cloud-backup>
+    <device-transfer><include domain="root" /></device-transfer>
+</data-extraction-rules>
